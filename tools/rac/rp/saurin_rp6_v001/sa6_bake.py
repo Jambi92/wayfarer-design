@@ -194,10 +194,9 @@ if __name__ == '__main__':
     def _ramp():
         for pn_, g_ in PK_GRID.items():
             ks_ = sorted([k_ for k_ in K.PK if '@' in k_ and k_.rsplit('@', 1)[0] == pn_], key=lambda k_: float(k_.rsplit('@', 1)[1]))
-            if len(ks_) < 2: continue
             def full_(k_): f_ = np.zeros((R.nv, 3)); f_[K.PK[k_]['idx']] = K.PK[k_]['d']; return f_
-            top_ = full_(ks_[-1]); gt_ = float(ks_[-1].rsplit('@', 1)[1]); mv_ = []
-            for gi_ in [g__ for g__ in g_ if g__ < gt_ - 1e-6]:          # every grid key below the top one, created if the fit never needed it
+            mv_ = []; top_ = full_(ks_[-1]) if ks_ else None; gt_ = float(ks_[-1].rsplit('@', 1)[1]) if ks_ else 0.0
+            for gi_ in ([g__ for g__ in g_ if g__ < gt_ - 1e-6] if ks_ else []):          # every grid key below the top one, created if the fit never needed it
                 k_ = '%s@%.4f' % (pn_, gi_); d_ = full_(k_) if k_ in K.PK else np.zeros((R.nv, 3)); d_ = d_ + RAMP * (gi_ / gt_ * top_ - d_)
                 nz_ = np.nonzero(np.abs(d_).sum(1) > 1e-9)[0]
                 if k_ in K.PK: K.PK[k_]['idx'] = nz_; K.PK[k_]['d'] = d_[nz_]
@@ -205,7 +204,19 @@ if __name__ == '__main__':
                     Tg_ = R.pose([(bb, p, a, dg * gi_) for bb, p, a, dg in PS[pn_]])
                     k_ = P.add_pose_key(k_, [(b_, a_, K.driver(Tg_, dict(bone=b_, axis=a_))) for b_, a_, _ in K.PK[ks_[-1]]['drivers']], nz_, d_[nz_]) or k_
                 mv_.append([k_, round(float(np.linalg.norm(d_, axis=1).max()), 4)])
-            log.append(dict(motion_ramp=pn_, beta=RAMP, keys_after_max_cm=mv_, top=[ks_[-1], round(float(np.linalg.norm(top_, axis=1).max()), 4)])); print(nm, 'motion ramp', pn_, mv_, flush=True)
+            if os.environ.get('BAKE_MOTION_RAMP_FAM', '1') == '1':
+                # families on the pose's bones (snapped to the grid angles by MOT_SNAP) ramp the same way along their driver angle
+                for fk_, f_ in list(K.F.items()):
+                    if f_['bone'] not in R.bones_of(PS[pn_]): continue
+                    xs_ = [K.driver(R.pose([(bb, p, a, dg * g__) for bb, p, a, dg in PS[pn_]]), dict(bone=f_['bone'], axis=f_['axis'])) for g__ in g_]
+                    xt_ = xs_[-1]
+                    if abs(xt_) < 1e-6: continue
+                    ft_ = K.interp_at(f_, xt_)
+                    for xi_ in xs_[:-1]:
+                        if abs(xi_) < 1e-6 or np.sign(xi_) != np.sign(xt_): continue
+                        cur_ = K.interp_at(f_, xi_); tgt_ = cur_ + RAMP * (xi_ / xt_ * ft_ - cur_); dd_ = tgt_ - cur_; nz_ = np.nonzero(np.abs(dd_).sum(1) > 1e-9)[0]
+                        K.add(fk_, f_['bone'], f_['axis'], f_['pivot'], xi_, nz_, dd_[nz_]); mv_.append(['%s@%.2f' % (fk_, xi_), round(float(np.linalg.norm(tgt_, axis=1).max()), 4)])
+            log.append(dict(motion_ramp=pn_, beta=RAMP, keys_after_max_cm=mv_, top=[ks_[-1], round(float(np.linalg.norm(top_, axis=1).max()), 4)] if ks_ else None)); print(nm, 'motion ramp', pn_, mv_, flush=True)
     while True:
         for rnd in range(r0, ROUNDS):
             tot = tot0 if rnd == r0 else 0
