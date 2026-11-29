@@ -89,10 +89,15 @@ class Rig:
         return T
     def skin(self, T, P=None, W=None):
         P = self.V if P is None else P; W = self.W if W is None else W; out = np.zeros_like(P)
+        # Scan the dense weights once, in contiguous order. nonzero returns
+        # bone-major / vertex-major indices, preserving the original arithmetic
+        # and accumulation order without revisiting every strided column.
+        bone_indices, vertices = np.nonzero((W > 0).T.copy())
+        cuts = np.searchsorted(bone_indices, np.arange(len(self.DB) + 1))
         for i, b in enumerate(self.DB):
-            m = W[:, i] > 0
-            if not m.any(): continue
-            R0, t0 = T[b]; out[m] += W[m, i:i + 1] * (P[m] @ R0.T + t0)
+            ids = vertices[cuts[i]:cuts[i + 1]]
+            if not len(ids): continue
+            R0, t0 = T[b]; out[ids] += W[ids, i:i + 1] * (P[ids] @ R0.T + t0)
         return out
     def dqs(self, T, P=None, W=None):
         """dual-quaternion skinning of P (rest + shape keys) -- used ONLY as a corrective TARGET generator (the shipped deformation stays LBS + baked
