@@ -1,0 +1,305 @@
+{
+ "name": "c1-MUHI@0.625",
+ "status": "RP6 RIG PILOT / NOT FROZEN",
+ "shards": 1,
+ "max_refits": 3,
+ "stages": [
+  {
+   "stage": "eval",
+   "dir": "unbaked",
+   "processes": 1,
+   "wall_s": 1329.9,
+   "rc": [
+    0
+   ],
+   "attempt": 0,
+   "end": "2026-11-25 07:46:51"
+  },
+  {
+   "stage": "gates",
+   "dir": "unbaked",
+   "processes": 1,
+   "wall_s": 4202.9,
+   "rc": [
+    0,
+    0
+   ],
+   "attempt": 0,
+   "end": "2026-11-25 08:56:53"
+  },
+  {
+   "stage": "sweep",
+   "dir": "unbaked",
+   "processes": 1,
+   "wall_s": 24200.6,
+   "rc": [
+    0,
+    0
+   ],
+   "attempt": 0,
+   "end": "2026-11-25 15:40:14"
+  },
+  {
+   "stage": "fit",
+   "dir": "it0",
+   "processes": 1,
+   "wall_s": 2517.5,
+   "rc": [
+    0
+   ],
+   "attempt": 0,
+   "end": "2026-11-25 16:22:12"
+  },
+  {
+   "stage": "eval",
+   "dir": "it0",
+   "processes": 1,
+   "wall_s": 1257.2,
+   "rc": [
+    0
+   ],
+   "attempt": 0,
+   "end": "2026-11-25 16:43:09"
+  },
+  {
+   "stage": "gates",
+   "dir": "it0",
+   "processes": 1,
+   "wall_s": 1022.9,
+   "rc": [
+    0,
+    0
+   ],
+   "attempt": 0,
+   "end": "2026-11-25 17:00:12"
+  },
+  {
+   "stage": "sweep",
+   "dir": "it0",
+   "processes": 1,
+   "wall_s": 25764.1,
+   "rc": [
+    0,
+    0
+   ],
+   "attempt": 0,
+   "end": "2026-11-26 00:09:36"
+  },
+  {
+   "stage": "fit",
+   "dir": "it1",
+   "processes": 1,
+   "wall_s": 6496.0,
+   "rc": [
+    0
+   ],
+   "attempt": 0,
+   "end": "2026-11-26 01:57:52"
+  },
+  {
+   "stage": "eval",
+   "dir": "it1",
+   "processes": 1,
+   "wall_s": 897.1,
+   "rc": [
+    0
+   ],
+   "attempt": 0,
+   "end": "2026-11-26 02:12:49"
+  },
+  {
+   "stage": "gates",
+   "dir": "it1",
+   "processes": 1,
+   "wall_s": 1533.2,
+   "rc": [
+    0,
+    0
+   ],
+   "attempt": 0,
+   "end": "2026-11-26 02:38:22"
+  },
+  {
+   "stage": "sweep",
+   "dir": "it1",
+   "processes": 1,
+   "wall_s": 16449.8,
+   "rc": [
+    0,
+    0
+   ],
+   "attempt": 0,
+   "end": "2026-11-26 07:12:32"
+  },
+  {
+   "stage": "integrity",
+   "dir": "it1",
+   "processes": 1,
+   "wall_s": 221.9,
+   "rc": [
+    0
+   ],
+   "attempt": 0,
+   "end": "2026-11-26 07:16:14"
+  },
+  {
+   "stage": "rp5lit",
+   "dir": "rp5lit",
+   "processes": 1,
+   "wall_s": 2996.9,
+   "rc": [
+    0
+   ],
+   "attempt": 0,
+   "end": "2026-11-26 08:06:11"
+  },
+  {
+   "stage": "before_after",
+   "dir": "it1",
+   "processes": 1,
+   "wall_s": 1279.0,
+   "rc": [
+    0
+   ],
+   "attempt": 0,
+   "end": "2026-11-26 08:27:30"
+  }
+ ],
+ "iterations": [
+  {
+   "it": 0,
+   "clean": false,
+   "failures": {
+    "shoulder_abd45_xneg": [
+     0.625,
+     0.65,
+     0.675
+    ],
+    "shoulder_abd90_xneg": [
+     0.325
+    ],
+    "shoulder_flex60_xneg": [
+     0.55
+    ],
+    "elbow_130_xneg": [
+     0.84423,
+     0.84808,
+     0.875,
+     0.92115,
+     0.925
+    ]
+   },
+   "other": [],
+   "n_failing_samples": 10,
+   "extra_samples": 0,
+   "gate_sweep_poses": [],
+   "families": 1,
+   "pose_keys": 0,
+   "converged": true,
+   "fit_timing": {
+    "setup_s": 257.0,
+    "fit_s": 2236.5,
+    "peak_mb": 1501.8,
+    "host": "TylersPC",
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpus_used": 1,
+    "threads": "1",
+    "write_s": 0.5
+   }
+  },
+  {
+   "it": 1,
+   "clean": true,
+   "failures": {},
+   "other": [],
+   "n_failing_samples": 0,
+   "extra_samples": 10,
+   "gate_sweep_poses": [],
+   "families": 4,
+   "pose_keys": 3,
+   "converged": true,
+   "fit_timing": {
+    "setup_s": 234.1,
+    "fit_s": 6212.1,
+    "peak_mb": 1501.5,
+    "host": "TylersPC",
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpus_used": 1,
+    "threads": "1",
+    "write_s": 0.13
+   }
+  }
+ ],
+ "recipes": [
+  {
+   "started": "2026-11-25 07:24:41",
+   "recipe": "standard",
+   "env": {
+    "BAKE_DENSE": "0",
+    "BAKE_GATE_ALIGNED_ALLOW": "1",
+    "BAKE_LOCAL_MARGIN": "0.03",
+    "BAKE_MOTION": "0",
+    "BAKE_MOTION_GRID": "step",
+    "BAKE_MOTION_REFIT": "1",
+    "BAKE_MOTION_REFIT_MODE": "grid",
+    "BAKE_MOTION_RULE": "local",
+    "BAKE_PK_MINW": "0.25",
+    "DENSE_STEP": "0.0025",
+    "RP6_LAYERS": "SA_RP6_creator_layers_v006.json",
+    "RP6_RIG": "v002"
+   }
+  },
+  {
+   "started": "2026-11-27 08:22:42",
+   "recipe": "standard",
+   "env": {
+    "BAKE_DENSE": "0",
+    "BAKE_GATE_ALIGNED_ALLOW": "1",
+    "BAKE_LOCAL_MARGIN": "0.03",
+    "BAKE_MOTION": "0",
+    "BAKE_MOTION_GRID": "step",
+    "BAKE_MOTION_REFIT": "1",
+    "BAKE_MOTION_REFIT_MODE": "grid",
+    "BAKE_MOTION_RULE": "local",
+    "BAKE_PK_MINW": "0.25",
+    "DENSE_STEP": "0.0025",
+    "RP6_LAYERS": "SA_RP6_creator_layers_v006.json",
+    "RP6_RIG": "v002"
+   }
+  }
+ ],
+ "unbaked": {
+  "failures": {
+   "shoulder_abd45_xneg": [
+    0.625,
+    0.65,
+    0.675
+   ],
+   "shoulder_abd90_xneg": [
+    0.325
+   ],
+   "shoulder_flex60_xneg": [
+    0.55
+   ],
+   "elbow_130_xneg": [
+    0.84423,
+    0.84808,
+    0.875,
+    0.92115,
+    0.925
+   ]
+  },
+  "other": [],
+  "n_failing_samples": 10
+ },
+ "final": {
+  "iteration": 1,
+  "dir": "it1",
+  "clean": true,
+  "remaining": {}
+ },
+ "integrity_clean": true,
+ "done": "2026-11-27 08:22:42"
+}
