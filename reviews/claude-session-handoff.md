@@ -2,6 +2,58 @@
 
 Purpose: if a conversation runs out of room, a new Claude conversation reads this file first and continues.
 
+## LATEST (2026-11-28 evening) — SHOULDER / ELBOW REFIT CORRECTION ORDER 07a3f24c IN PROGRESS — RP6 RIG PILOT / NOT FROZEN
+
+Report draft: `reviews/claude-rac-rp6-saurin-shoulder-elbow-refit-correction-report.md`. Placeholders still to fill: RESULTS-TABLE, BAKES-V006, ARMREVIEW, TAIL, PB, HELDOUT, FROZEN, MANIFEST, CARRY. Also fix the §6 Blender shape-key / driver counts to the 150797b0 readback (206 / 208).
+
+Evidence root: `reviews/rac-rp6-evidence/saurin/rig_pilot/rig_v002/`. Package b9f3b808 (base v004 + creator layers v006).
+
+### Standard bakes on b9f3b808
+`standard_bakes/README.md`; PC `out_std_b9f3b808*`.
+
+- **BASE_c1 / BASE_c2:** accepted at it2. Pleat audits are clean.
+- **END_FAHI:** hip_flex70_xpos motion local excess, plus a pleat edge that moves between refits.
+  - it3: +0.044; it4 (1/3 grid): +0.058; it5 (1/3 grid): +0.055.
+  - PC grid experiment from it5 (`convergence_regression/local_motion_fahi_it6`): grid 0.5 passes motion (-0.028).
+  - Resumed with `RESUME_P9C_END_FAHI.bat` (MAXIT 7, `BAKE_MOTION_GRID_POSE=hip_flex70_xpos=0.5`, tools13).
+  - it6 then failed sweep at 0.95–1.0 and motion +0.030; it7, the last allowed iteration, is running.
+- **END_MUFAHI:**
+  - The pass-9b run never converged: the 4-fraction pleat union fought the heavy belly fold.
+  - Dense allowance (`pleat_union_dense/`, data9c\union) plus a fresh rebake `out_std_b9f3b808_u2` (`START_P9C.bat`). Everything is clean except hip_flex70_xpos local motion (+0.146).
+  - Grid and ramp variants all fail (`convergence_regression/local_motion_mufahi_u2/README.md`).
+  - **Tyler chose: package it for GPT as an OPEN DECISION** (motion allowance for heavy-body contact corrections). Do not loosen the standard.
+
+### New tools / options (committed)
+- `sa6_pleat_audit.py`: `PLEAT_ONLY`, `PLEAT_MAXONLY`, fine-fraction names.
+- `sa6_bake_sweep.py`: `SWEEP_ONLY`.
+- `sa6_bake.py`: `BAKE_MOTION_GRID_POSE`, and `BAKE_MOTION_RAMP` / `_FAM` (default off).
+- `run_standard_v2.py`: `STD_MAXIT`, `STD_OUT_TAG`.
+- `portable/exp_grid_v2.py`: pose refit grid experiments.
+- PC tools dirs: tools11, tools12 (sweep only), tools13 (ramp), tools14 (family ramp).
+
+### Held-out recheck
+`out_ho_b9f3b808`: 15/18 done (rc 0); 3 still running (c2-F-N@0.40, c1-FAHI@0.625, BK-X2c?, check timings.jsonl).
+
+`run_meta_fwd.json` was overwritten by a mistaken START_HELDOUT_V2.bat launch. It was rebuilt from the rev meta, and the mistaken copy was kept.
+
+### PC
+- Bundle: `E:\UnrealProjects\Wayfarer 5.8\RaceBodies\SaurinRP6_v2`.
+- Explorer is click-only: Game Drive 02 → UnrealProjects → Wayfarer 5.8 → RaceBodies → SaurinRP6_v2.
+- **The file list re-sorts: zoom to verify the name before double-clicking.**
+- Tyler's Task Manager is sometimes always-on-top, which blocks clicks. Use open_application on Explorer first.
+- PC clock is UTC-7.
+- device_commit_files can commit a stale staged copy, so verify by restaging.
+
+### Next
+1. When END_FAHI it7 ends, accept or report it.
+2. Pleat-audit the final BKs (`bkaud.sh`).
+3. Held-out results.
+4. Visuals: arm review, tail, playback, worst heavy-body cases.
+5. Manifest (`sa6_manifest_v002.py`), frozen rehash.
+6. Fill the report.
+7. Update BAKE_STANDARD (dense allowance, motion grid per pose, STD_MAXIT deviations), the interface doc, the carry-forward register and this handoff, each with the evidence commit.
+8. STOP for review.
+
 ## LATEST (2026-11-20 evening) — BAKE STANDARDS APPROVAL ORDER c65e6c93 CLOSED — STOP for ChatGPT / author review (Tyler: address all issues at once)
 - Closure: reviews/claude-rac-rp6-saurin-offline-bake-standards-closure.md. Instructions: tools/rac/rp/saurin_rp6_v001/BAKE_STANDARD.md.
   Evidence: reviews/rac-rp6-evidence/saurin/rig_pilot/offline_bake/standards_review/ (playback, tail, author_review, motion_feedback_test).
