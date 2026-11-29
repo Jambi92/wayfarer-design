@@ -125,8 +125,6 @@ The record is `standard_bakes/README.md`; the per-body `ACCEPT_*.json`, `FULL_*.
 - The first END_FAHI and END_MUFAHI bakes ran on the pass-6 package. They were stopped when their unbaked special gates failed (§4.2), and then rebaked from scratch on the pass-7 package.
 - No other stage was restarted: `attempt` is 0 on every stage of every `FULL_*.json`.
 
-<!-- BAKES-V006 -->
-
 ### 4.5 Hidden pleats: base v004, passes 8, 9 and 9b (creator layers v006)
 The v002 tail review of the bakes above found a crease at the tail root. The cause, and further findings, are in `rig_v002/pleat_audit/README.md`.
 
@@ -160,19 +158,59 @@ Knot-body audit of the packaged blend v006: 20 / 20 clean against v001 (`SA_RP6_
 - BASE_c1 and BASE_c2: shoulder_abd90_xneg, shoulder_flex60_xneg, elbow_130_xneg;
 - END_FAHI and END_MUFAHI: their worst motion poses; these are the worst heavy-body cases. <!-- PB -->
 
-<!-- HELDOUT -->
+### 4.6 Standard bakes on package `b9f3b808` (base v004 + creator layers v006)
+The record is `standard_bakes/README.md`, with the per-body records in `standard_bakes/b9f3b808/`. These bakes supersede §4.4.
+
+| Body | Run | Accepted | Unbaked failing | After | Remaining | Dense (bake failing) | Stage wall | Pleat audit of final artifact |
+|---|---|---|---|---|---|---|---|---|
+| BASE_c1 | standard, MAXIT 3 | **it2** | 3 | 0 | — | 4863 samples, 0 | 17.7 h | clean |
+| BASE_c2 | standard, MAXIT 3 | **it2** | 10 | 0 | — | 4880 samples, 0 | 18.1 h | clean |
+| END_FAHI | MAXIT 3 → 7 in resumes, hip motion grid 1/3 → 0.5 | **no** | 59 | 1 | hip_flex70_xpos: sweep 0.95–1.0 (4) + local motion +0.030 cm | not reached | 35.1 + 9.0 + 8.8 + 14.0 h | clean |
+| END_MUFAHI | fresh, dense allowance (§4.7), MAXIT 3 | **no** | 59 | 0 | hip_flex70_xpos local motion +0.146 cm | not reached | 16.8 h | +1 edge at hip_flex70_xpos 0.5 / 0.75 / 1.0 |
+
+- **Shared settings:** 8 shards per stage, 1 thread per process, below-normal priority. Peak memory is 3.58–3.59 GB per process (motion stage). `attempt` is 0 on every stage.
+- **Tool records:** each run records its tool and package hashes in `run_meta_*.json`. Each resume writes `run_meta_resume_<time>.json` and keeps the original.
+- **END_FAHI deviations from the standard**, all recorded in RECIPE / run_meta:
+  - it4 and it5 refit hip_flex70_xpos on a 1/3 key grid (`BAKE_MOTION_GRID_POSE`). The standard step grid had missed the local motion rule by +0.044 cm at it3.
+  - it6 and it7 used grid 0.5. It was the only grid that passed motion in a pose-only refit from it5 (`convergence_regression/local_motion_fahi_it6/`).
+  - The full refit then traded the motion miss for sweep samples at 0.95–1.0, and it6 and it7 did not converge.
+- **END_MUFAHI on the 4-fraction allowance (pass 9b) never converged** (K up to 6 cm). The cause is §4.7. The fresh bake on the dense allowance is clean except one rule:
+  - **Failing rule:** the local motion rule at hip_flex70_xpos, 48–51°: bake 0.65 against prod 0.48 cm/frame, K 3.5 cm.
+  - **Experiments:** six key grids and three key + family "ramps" all fail (`convergence_regression/local_motion_mufahi_u2/README.md`; the ramp option, `BAKE_MOTION_RAMP`, is off by default).
+- **Open decision for review** (§7). On the heavy FAHI / MUFAHI states, the 70° hip-flexion belly / thigh contact needs a 2.5–3.5 cm correction over about the last 15 frames, on top of a prod excursion of 0.35–0.62 cm/frame. No key placement tried meets `max(0.5, prod + 0.05)` per vertex. **The standard was not loosened, and neither END body is accepted.**
+
+### 4.7 Dense pleat allowance (pass 9c)
+The bake's pleat gate allowance was the union of edges rig v001 pleats at 0.25 / 0.5 / 0.75 / 1.0. The sweep, motion and dense stages sample at 0.025, 1/30 and 0.0025.
+- On END_MUFAHI the heavy belly fold moves across neighbouring edges between those four fractions, and v001 does the same. The unbaked v006 pleat counts equal v001's at every 0.025.
+- So 17 sweep fractions failed on edges v001 also pleats nearby, and the fit fought a natural fold.
+- `pleat_union_dense/` adds the per-edge maximum over every pose and fraction at a 0.0125 step (`sa6_pleat_audit.py`, `PLEAT_MAXONLY=1`). With it, 3 fractions are outside the allowance (1 edge each).
+- It is a superset of the 4-fraction allowance, so every bake accepted under the old one also passes it.
+- **Cost:** the per-pose audit (v001 at the same four fractions) finds 1 more edge than v001 on the END_MUFAHI bake at hip_flex70_xpos (17 / 22 / 54 against 16 / 21 / 53). That edge v001 pleats at a neighbouring fraction.
+- END_FAHI kept the 4-fraction allowance: its dense allowance changed nothing that mattered (one v006-only edge, which the fit removes).
+
+
+### 4.8 Held-out recheck (18 bodies, package `b9f3b808`)
+The record is `heldout_b9f3b808/README.md`: `FULL_<body>.json`, `timings.jsonl` and the runner metas.
+- **Runs:** two runners, fwd with 4 workers and rev with 10, using the standard recipe, MAXIT 3 and the 4-fraction allowance.
+- **Result: 16 / 18 clean, with integrity clean.**
+- **c1-FAHI@0.625:** hip_flex70_xpos 24, hip_flex70_xneg 7, trunk_twist_30 1. Integrity fails on neutral K 0.0033 cm.
+- **c1-MUFAHI@0.875:** hip_flex70_xneg 1 sample (0.825).
+- Both failures are the same deep-hip-flexion class on heavy FA / MU states as the END bodies.
+- Stage wall per body: 17–71 h. Peak fit memory: 1.47–1.52 GB. No stage restarted.
+- One mistaken launch of an old held-out launcher was closed within about 20 s, and it started no worker. It overwrote `run_meta_fwd.json`, which was rebuilt from the rev runner's meta; its own record is kept.
+
 
 ## 6. Packages and readback
 
-**Blender** (`SA_M_REF_RP6_rigpilot_v002.blend.xz`, `SA_F_REF_RP6_rigpilot_v002.blend.xz`; readback in `blender_readback/`):
+**Blender** (`SA_M_REF_RP6_rigpilot_v002.blend.xz`, `SA_F_REF_RP6_rigpilot_v002.blend.xz`, rebuilt on base correctives v004 at `150797b0`; readback in `blender_readback/`):
 - Each file was reopened in a fresh Blender process and read back against the npz data and the external evaluator.
 
 | Check | M | F |
 |---|---|---|
 | Bones (deform), parents, head / tail error | 108 (107), match, 7.4e-6 cm | 108 (107), match, 7.4e-6 cm |
 | Weights vs npz, max influences | 0.0, 4 | 0.0, 4 |
-| Shape keys (expected), delta error vs npz | 210 (210), 1.5e-5 cm | 211 (211), 1.5e-5 cm |
-| Drivers valid | 292 / 292 | 293 / 293 |
+| Shape keys (expected), delta error vs npz | 206 (206), 1.5e-5 cm | 208 (208), 1.5e-5 cm |
+| Drivers valid | 286 / 286 | 288 / 288 |
 | Basis = frozen RP5 neutral; corrective values at rest | yes; 0 | yes; 0 |
 | Posed geometry vs external evaluator, max error | 0.000394 cm | 0.000194 cm |
 | Flips in the Blender evaluation | 0 | 0 |
