@@ -98,6 +98,27 @@ class BakeProxy:
             if activation <= 1e-8: raise ValueError('Fit sample is outside its snapped pose key')
             self.K.add_pose_key(name, key['drivers'], idx, dd / activation)
 def body_sha(BD, nm): return hashlib.sha256(np.ascontiguousarray(np.load(os.path.join(BD, nm + '.npz'))['Vs']).tobytes()).hexdigest()
+
+def initialize_motion_keys(K, floors, bones, restart, resuming=False):
+    """Restart once from BAKE_INIT; a checkpoint already contains fitted keys."""
+    if resuming: return []
+    dropped = []
+    if restart:
+        for name in list(K.PK):
+            if '@' in name and name.rsplit('@', 1)[0] in floors:
+                del K.PK[name]; dropped.append(name)
+        for key, family in list(K.F.items()):
+            if family['bone'] in bones:
+                del K.F[key]; dropped.append('family ' + key)
+    else:
+        for name, key in K.PK.items():
+            pn, fraction = name.rsplit('@', 1) if '@' in name else (name, None)
+            if fraction is not None and pn in floors:
+                widths = key.get('width') or [abs(s) for _, _, s in key['drivers']]
+                key['width'] = [max(width, abs(s) * floors[pn] / float(fraction))
+                                for width, (_, _, s) in zip(widths, key['drivers'])]
+    return dropped
+
 if __name__ == '__main__':
     import sa6_blend as BL
     mode, nm, BD, OD = sys.argv[1:5]; os.makedirs(OD + '/ckpt', exist_ok=True); b = json.load(open(os.path.join(BD, 'bodies.json')))['bodies'][nm]
@@ -133,7 +154,8 @@ if __name__ == '__main__':
         PF.start_pose = _start_pose
     Bc = H.load_base(R, b['cfg']); P0 = H.Blend(Bc, [(w, H.load_state(R, s)[0]) for s, w in b['w'].items()]); ck = OD + '/ckpt/BK_%s.json' % nm
     ini = os.environ.get('BAKE_INIT', '')      # adaptive pass: start from an earlier artifact of this body (its keys kept, refined)
-    K = CC.Correctives.load(R, ck) if os.path.exists(ck) else (CC.Correctives.load(R, ini) if ini else CC.Correctives(R)); P = BakeProxy(P0, K); t_setup = time.time() - t0
+    checkpoint_meta = json.load(open(ck)) if os.path.exists(ck) else None
+    K = CC.Correctives.load(R, ck) if checkpoint_meta is not None else (CC.Correctives.load(R, ini) if ini else CC.Correctives(R)); P = BakeProxy(P0, K); t_setup = time.time() - t0
     Sv = CC.Solver(R); Sv.V0 = Sv.body_volume(R.V); Sv.protect = Sv.protect | BL.rigid_ids(b['cfg'])
     F = np.r_[R.Q[:, [0, 1, 2]], R.Q[:, [0, 2, 3]]].astype(np.int64); w0 = FT.wn_out(R.V, F); PS = R.suite('anat')
     if PEN_MARGIN:      # clearance: also a contact when the point MARGIN OUTSIDE the vertex lies inside the body (winding > 0.5) where it does not at rest
@@ -175,11 +197,9 @@ if __name__ == '__main__':
         #         least twice the floor (half-width min(1, 2 x max(BAKE_PK_MINW, sample step)) of the full angle); keys kept from BAKE_INIT are widened to it.
         for pn_, fs_ in MOT.items():
             if pn_ in PS: EXTRA[pn_] = sorted(set(EXTRA.get(pn_, [])) | {float(x) for x in fs_}); PK_FLOOR[pn_] = min(1.0, 2.0 * max(PK_MINW, STEP))
-        for name_, pk_ in K.PK.items():
-            pn_, fr_ = name_.rsplit('@', 1) if '@' in name_ else (name_, None)
-            if fr_ is not None and pn_ in PK_FLOOR:
-                fr_ = float(fr_); ws = pk_.get('width') or [abs(s_) for _, _, s_ in pk_['drivers']]
-                pk_['width'] = [max(w_, abs(s_) * PK_FLOOR[pn_] / fr_) for w_, (_, _, s_) in zip(ws, pk_['drivers'])]
+        mb_ = set().union(*[R.bones_of(PS[pn_]) for pn_ in PK_FLOOR])
+        MOT_DROPPED.extend(initialize_motion_keys(K, PK_FLOOR, mb_, MOT_REFIT, checkpoint_meta is not None))
+        if checkpoint_meta is not None: MOT_DROPPED.extend(checkpoint_meta.get('ck_motion_dropped', []))
         if MOT_REFIT:
             # convergence fix (order 07a3f24c §3): widening the existing keys in place made neighbouring fraction keys overlap (tents of half-width 0.5 at
             # 0.75 / 0.875 / 0.908 / 1.0: at any fraction 2-3 keys are active with weights summing to > 1), so a fix at one fraction moved its neighbours
@@ -190,9 +210,6 @@ if __name__ == '__main__':
             # the restart also drops the bake FAMILIES driven by the pose's joints (their samples sat a few degrees apart from earlier dense refits: a
             # 1.2 cm step between 83 and 86 deg once the wide key was gone); every pose using those joints is refit from the initialisation layer, and
             # while the motion-fed pose is solved its family corrections snap to the same grid angles (sample spacing >= the floor).
-            for name_ in [k_ for k_ in K.PK if '@' in k_ and k_.rsplit('@', 1)[0] in PK_FLOOR]: del K.PK[name_]; MOT_DROPPED.append(name_)
-            mb_ = set().union(*[R.bones_of(PS[pn_]) for pn_ in PK_FLOOR])
-            for k_ in [k_ for k_, f_ in K.F.items() if f_['bone'] in mb_]: del K.F[k_]; MOT_DROPPED.append('family ' + k_)
             MG_ = os.environ.get('BAKE_MOTION_GRID', 'floor')
             if MG_ == 'step':      # grid spacing = the sample step (max(floor, step)) instead of the doubled floor
                 for pn_ in PK_FLOOR: PK_FLOOR[pn_] = max(PK_MINW, STEP)
@@ -204,6 +221,8 @@ if __name__ == '__main__':
             for pn_, w_ in PK_FLOOR.items(): PK_GRID[pn_] = [round(min(1.0, k_ * w_), 4) for k_ in range(1, int(np.ceil(1.0 / w_ - 1e-9)) + 1)]
             print(nm, 'motion refit: dropped', MOT_DROPPED, 'grid', PK_GRID, flush=True)
         print(nm, 'motion feedback: poses', sorted(PK_FLOOR), 'floor', sorted(set(PK_FLOOR.values())), flush=True)
+    if checkpoint_meta is not None and 'ck_motion_grid' in checkpoint_meta and checkpoint_meta['ck_motion_grid'] != PK_GRID:
+        raise ValueError('Motion grid differs from the checkpoint; use a new output directory for a different recipe')
     if ONLY: order = [k for k in order if k in ONLY]
     items = [(pn, fr) for pn in order for fr in sorted(set(FRACS) | set(EXTRA.get(pn, [])), reverse=True)]
     for pn in order:
@@ -226,6 +245,7 @@ if __name__ == '__main__':
                 if k_ in K.PK: K.PK[k_]['idx'] = nz_; K.PK[k_]['d'] = d_[nz_]
                 else:
                     Tg_ = R.pose([(bb, p, a, dg * gi_) for bb, p, a, dg in PS[pn_]])
+                    P.fit_pose = Tg_
                     k_ = P.add_pose_key(k_, [(b_, a_, K.driver(Tg_, dict(bone=b_, axis=a_))) for b_, a_, _ in K.PK[ks_[-1]]['drivers']], nz_, d_[nz_]) or k_
                 mv_.append([k_, round(float(np.linalg.norm(d_, axis=1).max()), 4)])
             if os.environ.get('BAKE_MOTION_RAMP_FAM', '1') == '1':
@@ -261,7 +281,7 @@ if __name__ == '__main__':
                 if a or c: print('%s round %d %-24s x%.2f before %4d after %4d  %.1fs' % (nm, rnd, pn, fr, a, c, time.time() - t), flush=True)
                 log.append(dict(round=rnd, pose=pn, frac=fr, flips_before=a, flips_after_solve=c))
                 if a: ENT.setdefault((pn, fr), set()).add(rnd)
-                if a or c or ii % 16 == 15: K.save(ck, dict(name=nm, fit_log=log, ck_round=rnd, ck_next=ii + 1, ck_tot=tot, ck_fit_seconds=el0 + time.time() - t1, ck_phase=PH))
+                if a or c or ii % 16 == 15: K.save(ck, dict(name=nm, fit_log=log, ck_round=rnd, ck_next=ii + 1, ck_tot=tot, ck_fit_seconds=el0 + time.time() - t1, ck_phase=PH, ck_motion_grid=PK_GRID, ck_motion_dropped=MOT_DROPPED))
             n_entering[rnd if not PH else 'ramp%d' % rnd] = tot; print(nm, 'round', rnd, 'ramp phase' if PH else '', 'total entering', tot, flush=True)
             if LOCAL_MARGIN > 0 and not PEN_MARGIN:
                 for (pn_, f_), rs_ in list(ENT.items()):
@@ -271,7 +291,7 @@ if __name__ == '__main__':
                             CLEAR.update({(pn_, f_), (pm_, g_)}); log.append(dict(round=rnd, local_clearance=[pn_, f_, g_], margin_cm=LOCAL_MARGIN)); print(nm, 'local clearance', pn_, f_, g_, flush=True)
             if tot == 0: break
         if PH == 0 and RAMP > 0 and PK_GRID and tot == 0:
-            _ramp(); PH = 1; r0, i0, tot0 = 1, 0, 0; K.save(ck, dict(name=nm, fit_log=log, ck_round=1, ck_next=0, ck_tot=0, ck_fit_seconds=el0 + time.time() - t1, ck_phase=1)); continue
+            _ramp(); PH = 1; r0, i0, tot0 = 1, 0, 0; K.save(ck, dict(name=nm, fit_log=log, ck_round=1, ck_next=0, ck_tot=0, ck_fit_seconds=el0 + time.time() - t1, ck_phase=1, ck_motion_grid=PK_GRID, ck_motion_dropped=MOT_DROPPED)); continue
         break
     t_fit = el0 + time.time() - t1; t2 = time.time()
     pk = os.path.join(H.PKG, H.LAYERS)
