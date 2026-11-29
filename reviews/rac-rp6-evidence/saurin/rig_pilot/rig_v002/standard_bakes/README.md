@@ -54,3 +54,29 @@ These supersede the bakes above. Those were baked on base correctives v003, whic
   - Pleat audit of the it2 artifact: clean.
 - Peak memory per process: 3.58 GB (the motion stage), the same as the earlier bakes.
 - The `clean False` line before BEFORE/AFTER in each log is the RP5-literal diagnostic (`rp5lit`), not a gate.
+
+### END_FAHI and END_MUFAHI on `b9f3b808`: **not accepted** (open decision)
+
+**END_FAHI** (`b9f3b808/END_FAHI/`: FULL, ACCEPT, log, RECIPE, worker.log, it7 records). MAXIT was extended past the standard 3 in resumes, with `run_meta_resume_*.json` per resume:
+- **it0–it3** (standard): it3 failed only `motion:hip_flex70_xpos`, with a local excess of +0.044 cm.
+- **it4:** MAXIT 4, hip_flex70_xpos motion grid 1/3 (`BAKE_MOTION_GRID_POSE`).
+- **it5:** MAXIT 5, same 1/3 grid, still on the 4-fraction allowance (data9b) (`START_P9C.bat`).
+- **it6–it7:** MAXIT 7, grid 0.5 (`RESUME_P9C_END_FAHI.bat`). This followed `../convergence_regression/local_motion_fahi_it6/`, where 0.5 was the only grid passing motion on the pose-only refit.
+- Every iteration from it2 on fails only hip_flex70_xpos: 2–4 sweep / dense samples near 0.95–1.0 or 0.3, plus the local-motion excess at 0.83–0.86 or 0.97–1.0. it6 and it7 did not converge.
+- **Final it7:**
+  - sweep fails hip_flex70_xpos at 0.95, 0.975, 0.996 and 1.0;
+  - motion fails: prod 0.618, bake 0.637 cm/frame, local excess +0.030;
+  - integrity is clean;
+  - before / after 59 → 1.
+- Stage wall over the 4 runs: 35.1 + 9.0 + 8.8 + 14.0 h. No stage attempt > 0.
+
+**END_MUFAHI.** The pass-9b run on the 4-fraction union never converged on hip_flex70_xpos (it1 and it2 `converged False`, K up to 6 cm; `b9f3b808/END_MUFAHI_9b_superseded/`). It was stopped for a fresh bake on the dense allowance (`../pleat_union_dense/`):
+- **Run:** `b9f3b808/u2/`, `out_std_b9f3b808_u2`, `START_P9C.bat`, data9c union, tools11, standard MAXIT 3.
+- **Result:** every stage is clean except the local motion rule on hip_flex70_xpos: excess +0.146 cm at 48–51°, bake 0.65 against prod 0.48 cm/frame, K 3.5 cm. Before / after 59 → 0 sample failures; motion is the only remaining fail.
+- **Pose-only experiments** with 6 key grids and 3 key + family ramps: none passes (`../convergence_regression/local_motion_mufahi_u2/README.md`).
+
+**Decision for review (Tyler: package it for review; the standard is not loosened).**
+- On the heavy FAHI / MUFAHI states, the hip_flex70 belly / thigh contact needs a 2.5–3.5 cm correction over about the last 15 frames, on top of prod motion of 0.35–0.62 cm/frame.
+- The local rule `max(0.5, prod + 0.05)` cannot be met by any key placement tried.
+- The held-out recheck shows the same class on c1-FAHI@0.625 and c1-MUFAHI@0.875 (`../heldout_b9f3b808/README.md`).
+
