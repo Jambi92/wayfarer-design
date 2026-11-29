@@ -149,14 +149,24 @@ The v002 tail review of the bakes above found a crease at the tail root. The cau
 
 Knot-body audit of the packaged blend v006: 20 / 20 clean against v001 (`SA_RP6_pleat_audit_knotbody_*_v006.json`). The first v006 package had M208-B@0.75 at jaw_open_20 with 10 pleats against v001's 7, because the fit's slit exemption and 88° allowance are wider than the audit's per-pose rule. Without the knot's jaw keys every jaw pose matches v001, and the refit from there converged in round 0 with no defect on any pose. The package was rebuilt (`b9f3b808` = sha8 of correctives v004 + layers v006).
 
-**Arm pleats for visual review** (not regressions by the audit rule; renders in `rig_v002/pleat_audit/arm/`): MUHI shoulder_abd90_xneg 14 edges (plain LBS has pleats at the same armpit fold), F-N 4, FAHI 12; elbow_130 on NAR, ORB+3, RDG0.90, RDG1.30, FAHI 4–25, the range base v004 itself has at the elbow crease (14–25, v001 25–27). <!-- ARMREVIEW -->
+**Arm pleats for visual review** (not regressions by the audit rule; renders in `rig_v002/pleat_audit/arm/`): MUHI shoulder_abd90_xneg 14 edges (plain LBS has pleats at the same armpit fold), F-N 4, FAHI 12; elbow_130 on NAR, ORB+3, RDG0.90, RDG1.30, FAHI 4–25, the range base v004 itself has at the elbow crease (14–25, v001 25–27). The pleat audits of the final `b9f3b808` artifacts (BASE_c1 it2, BASE_c2 it2, END_FAHI it7) show no arm regression; END_MUFAHI u2 it3 shows +1 edge at hip_flex70_xpos (§4.7). `pleat_audit/SA_RP6_pleat_audit_bake_*_b9f3b808_*.json`.
 
-**Tail review** (`tail_review/`): <!-- TAIL -->
+**Tail review** (`tail_review/b9f3b808/`): `sa6_tail_calib.py` was run on the final artifacts of all four bodies (BASE_c1 it2, BASE_c2 it2, END_FAHI it7, END_MUFAHI u2 it3), covering every tail special-gate pose at every 0.025. `sa6_tail_criterion.py` (`TC_CRIT.json`):
+- bake: 1760 / 1760 PASS;
+- prod: 1760 / 1760 PASS;
+- plain LBS: 1758 PASS and 2 REVIEW.
+
+The bake adds no tail kink. The earlier §4.4 tail review (`tail_review/TC_*.json`) is superseded.
 
 **Playback** (`visual/playback/`):
 - region and whole-body views, real-time and slow, forward / reverse, with stills at key angles;
 - BASE_c1 and BASE_c2: shoulder_abd90_xneg, shoulder_flex60_xneg, elbow_130_xneg;
-- END_FAHI and END_MUFAHI: their worst motion poses; these are the worst heavy-body cases. <!-- PB -->
+- END_FAHI and END_MUFAHI: their worst motion poses; these are the worst heavy-body cases.
+
+The b9f3b808 set is in `visual/playback/b9f3b808/`:
+- **BASE_c1 / BASE_c2 shoulder and elbow:** bake = blend to 0.003 cm/frame. Region max: abd90 0.66, flex60 0.13–0.16, elbow_130 0.35–0.36 cm/frame.
+- **END_FAHI hip_flex70_xpos:** bake 0.637 against blend 0.618 at 70°, frame 30.
+- **END_MUFAHI hip_flex70_xpos:** bake 0.646 against blend 0.358 at 49°, frames 21–22. That is a visible surge of the thigh / belly correction over two frames (`PB_END_MUFAHI_hip_flex70_xpos_sheet.png`). It is the open motion decision (§4.6).
 
 ### 4.6 Standard bakes on package `b9f3b808` (base v004 + creator layers v006)
 The record is `standard_bakes/README.md`, with the per-body records in `standard_bakes/b9f3b808/`. These bakes supersede §4.4.
