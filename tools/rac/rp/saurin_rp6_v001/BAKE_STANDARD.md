@@ -203,3 +203,34 @@ MAXIT 3 and all gate thresholds are unchanged.
 Output goes to `out_std_<sha8 of correctives v004 json + layers v006 json>` (`STD_BASE` / `STD_LAYERS`; `STD_REPO` / `STD_TOOLS` select the deployed package and tools, `STD_PLEAT=1` the pleat gate, `STD_UNION` the per-body allowance dir, default `data9b\union`), so a resumed run never mixes packages. Before running, verify the deployed tools against the commit, byte for byte.
 
 **Acceptance** needs everything in §5, plus the motion playback (real time and ×4 slow) and the tail review, both on the v002 artifact.
+
+### 8.1 Pass 9c additions (order 07a3f24c, 2026-11-27 – 11-29) — RP6 RIG PILOT / NOT FROZEN
+
+**Default behaviour.** None of these changes the default standard. Defaults stay as above: step motion grid, MAXIT 3, no ramp, 4-fraction union.
+
+**Dense pleat allowance (proposal; used for END_MUFAHI).**
+- `sa6_pleat_audit.py measure ... ` with `PLEAT_MAXONLY=1` and a dense `PLEAT_FRACS` (every 0.0125) writes the per-edge maximum over all pose-fractions.
+- The allowance is `pleat_union_<body>.npz` = the 4-fraction union OR that maximum > 88°. Evidence: `rig_v002/pleat_union_dense/`.
+- Superset: every bake accepted under the 4-fraction union also passes it.
+- Cost: the per-pose audit can find an edge that v001 pleats only at a neighbouring fraction. The END_MUFAHI bake shows +1 edge at hip_flex70_xpos.
+- `STD_UNION=data9c\union`.
+
+**Per-pose motion key grid (deviation, END_FAHI only).**
+- `BAKE_MOTION_GRID_POSE=<pose>=<spacing>[,...]` overrides the motion-fed refit's key grid for one pose. A numeric `BAKE_MOTION_GRID` sets it for all poses.
+- It is recorded in RECIPE.json.
+- `STD_MAXIT` (run_standard_v2.py) raises MAXIT. A resume keeps `run_meta.json` and writes `run_meta_resume_<time>.json`.
+
+**Motion ramp (experimental, default off).**
+- `BAKE_MOTION_RAMP=<beta>`, with `BAKE_MOTION_RAMP_FAM=1`: after convergence, the lower grid keys and the family samples of a motion-fed pose move toward the linear ramp g·D_top, and the rounds run again.
+- It did not pass any END case (`convergence_regression/local_motion_*`).
+
+**Diagnostics (not used in bakes).**
+- `PLEAT_ONLY` (audit pose filter);
+- `SWEEP_ONLY` (sweep pose filter);
+- `portable/exp_grid_v2.py` (pose-only refit + motion / sweep / dense, several grids in parallel);
+- `STD_OUT_TAG` (separate output dir for a fresh rebake on the same package).
+
+**Open (for review).**
+- Deep hip flexion on the heavy FAHI / MUFAHI states cannot meet the local motion rule `max(0.5, prod + 0.05)`. The contact correction (2.5–3.5 cm) has to build up in the last ~15 frames on top of prod motion of 0.35–0.62 cm/frame.
+- END_FAHI and END_MUFAHI on `b9f3b808` are not accepted. The held-out c1-FAHI@0.625 and c1-MUFAHI@0.875 fail the same pose class.
+- No threshold was changed.
