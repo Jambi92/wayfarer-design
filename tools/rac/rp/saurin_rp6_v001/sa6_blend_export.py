@@ -84,7 +84,9 @@ for pk in cj.get('pose_keys', []):
     co = V.copy(); idx = cz[pk['name'] + '_idx']; co[idx] += cz[pk['name'] + '_d'].astype(np.float64); kb.data.foreach_set('co', co.astype(np.float32).ravel())
     props = []; terms = []
     for j, dr in enumerate(pk['drivers']):
-        vn = 'abcdef'[j]; props.append((vn, twprop(dr['bone'], dr['axis_parent_frame']))); terms.append('clamp(1-abs(%s-(%.4f))/%.4f,0,1)' % (vn, dr['sample_deg'], abs(dr.get('width_deg', dr['sample_deg']))))
+        vn = 'abcdef'[j]; props.append((vn, twprop(dr['bone'], dr['axis_parent_frame'])))
+        sample = dr['sample_deg']; width = abs(dr.get('width_deg', sample))
+        terms.append('clamp(min(%s/(%.4f),1-abs(%s-(%.4f))/%.4f),0,1)' % (vn, sample, vn, sample, width) if sample else '0')
     keydriver(kb, props, '*'.join(terms)); nkeys += 1
 # ---- rig-prep action ----
 act = bpy.data.actions.new('RIG_PREP'); act.use_fake_user = True

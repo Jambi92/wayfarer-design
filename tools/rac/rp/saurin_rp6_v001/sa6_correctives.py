@@ -43,10 +43,15 @@ class Correctives:
             act['PK:' + name] = (w, [(0, w)] if w > 0 else [])
         return (d, act) if detail else d
     def pk_weight(self, T, pk):
-        """product of per-joint tents; default tent(0 -> s -> 2s); a key with 'width' (per-driver degrees, per-body bake keys) uses tent(s - w -> s -> s + w)"""
+        """Product of driver tents, with their inner edge clipped to neutral."""
         w = 1.0; wd = pk.get('width')
         for j, (b, ax, s) in enumerate(pk['drivers']):
-            x = self.driver(T, dict(bone=b, axis=ax)); w *= max(0.0, 1.0 - abs(x - s) / (abs(wd[j]) if wd else abs(s)))
+            x = self.driver(T, dict(bone=b, axis=ax))
+            if x * s <= 0: return 0.0
+            width = abs(wd[j]) if wd else abs(s)
+            # A widened key still ramps from exactly zero at the reference pose.
+            activation = min(x / s, 1.0 - abs(x - s) / width)
+            w *= max(0.0, activation)
             if w == 0: break
         return w
     def rehat(self, bone, axis):
@@ -220,8 +225,8 @@ class Solver:
         """PLEAT REPAIR (rig v002 pass 9b): umbrella smoothing of the posed surface on the pleated quads + ring quad rings (protected / pinned vertices fixed).
         A pleat is an angle defect between two quads, not a stretch: the tear fix (edge-length ARAP) and the fold align (relcos) keep it (found on F-N
         shoulder_abd90_xneg: plain LBS 67-75 deg at the upperarm / spine_02 seam, layer 99-111 deg, unchanged by every cascade variant)."""
-        if not hasattr(self, '_pq'): self.pleat_edges(P)
-        x = np.abs(self._dih(P) - self._d0) > PLEAT_DEG; x &= ~self._pmouth
+        defects = self.tear_edges(P)[0]
+        x = defects[self._pe] & self.pleat_edges(P)[self._pe]
         m = np.zeros(self.r.nv, bool); m[self.r.Q[self._pq[x].ravel()].ravel()] = True
         if not m.any(): return P
         m = self.dilate(m, ring) & ~self.protect & ~(self.rigid & getattr(self, 'pin', True)); deg = np.asarray(self.A1.sum(1)).ravel(); P = P.copy()

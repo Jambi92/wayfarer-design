@@ -13,7 +13,7 @@ import sys, os, json, time, copy, hashlib, platform, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ.setdefault('RP6_LAYERS', 'SA_RP6_creator_layers_v005.json' if os.environ.get('RP6_RIG') == 'v002' else 'SA_RP6_creator_layers_v004.json')   # rig v002: layers v005
 os.environ['PK_HAT_EXACT'] = '0'      # bake keys keep the bake's own tents (floor / neighbour gaps); the exact-hat regroup is for the layer fits only
-import sa6_common as C, sa6_correctives as CC, sa6_fit as FT, sa6_pd2_fit as PF, sa6_layer_harness as H, sa6_blend as BL, sa6_node_fit as NF
+import sa6_common as C, sa6_correctives as CC, sa6_fit as FT, sa6_layer_harness as H
 ROUNDS = int(os.environ.get('ROUNDS', 8));   # early exit on the first clean round; 8 allows Gauss-Seidel trades between fractions to settle
 FRACS = tuple(float(x) for x in os.environ.get('BAKE_FRACS', '1.0,0.75,0.5,0.25').split(','))   # bake angle fractions (uniform spacing)
 STEP = min(abs(a - b) for a in FRACS + (0.0,) for b in FRACS + (0.0,) if a != b); GAPS = {}
@@ -59,13 +59,28 @@ class BakeProxy:
     def add(self, key, bone, axis, pivot, x, idx, dd):
         if MOT_SNAP and CUR[0] in PK_GRID and bone in self.r.bones_of(globals()['PS'][CUR[0]]):      # motion refit: family sample on the pose's grid angle
             sp_ = globals()['PS'][CUR[0]]; xs = [self.K.driver(self.r.pose([(b_, p_, a_, dg * g) for b_, p_, a_, dg in sp_]), dict(bone=bone, axis=axis)) for g in PK_GRID[CUR[0]]]
+            current_driver = x
             x = min(xs, key=lambda v: abs(v - x))
+            self.K.add(key, bone, axis, pivot, x, idx, np.zeros_like(dd))
+            family = self.K.F[key]
+            sample_index = min(range(len(family['samples'])), key=lambda i: abs(family['samples'][i] - x))
+            activation = sum(weight for i, weight in self.K.hat(family['samples'], current_driver) if i == sample_index)
+            if activation <= 1e-8: raise ValueError('Fit sample is outside its snapped corrective family')
+            dd = dd / activation
         self.K.add(key, bone, axis, pivot, x, idx, dd)
     def add_pose_key(self, name, drivers, idx, dd):
         """bake pose keys are per angle fraction ('pose@0.75'): their tents span exactly to the neighbouring fraction samples (width = 0.25 of the pose's full
         angle per driver), so the keys of one pose at 25 / 50 / 75 / 100 % interpolate like hat samples instead of overlapping (an overlapping 0 -> s -> 2s tent
         made the 75 % and 100 % fixes of hip_flex70 undo each other round after round)"""
-        n0 = len(self.K.PK); name = self.K.add_pose_key(name, drivers, idx, dd) or name; new = len(self.K.PK) > n0      # (merged into an equivalent key: not new)
+        snapped = '@' in name and (name.rsplit('@', 1)[0] in PK_GRID or PK_GRID_ALL)
+        if snapped:
+            # The key is centered at its named grid point, even when the current
+            # sample being repaired lies between grid points.
+            pose_name, fraction = name.rsplit('@', 1); fraction = float(fraction)
+            sample_pose = self.r.pose(self.r.scaled(globals()['PS'][pose_name], fraction))
+            anchored = [(b, axis, self.K.driver(sample_pose, dict(bone=b, axis=axis))) for b, axis, _ in drivers]
+            drivers = anchored
+        n0 = len(self.K.PK); name = self.K.add_pose_key(name, drivers, idx, np.zeros_like(dd) if snapped else dd) or name; new = len(self.K.PK) > n0
         if new and os.environ.get('BAKE_PK_TENT', 'fraction') == 'fraction' and '@' in name:
             pn_, fr = name.rsplit('@', 1); fr = float(fr); gap = max(GAPS.get((pn_, round(fr, 4)), STEP), PK_FLOOR.get(pn_, PK_MINW))
             self.K.PK[name]['width'] = [abs(s_) * gap / fr for _, _, s_ in self.K.PK[name]['drivers']]
@@ -75,8 +90,16 @@ class BakeProxy:
                 # fraction sample (fr - gap) measured on the rig (equal to |s| gap / fr when linear)
                 Tg = self.r.pose([(bb, p, a, dg * max(0.0, fr - gap)) for bb, p, a, dg in sp])
                 self.K.PK[name]['width'] = [abs(s_ - self.K.driver(Tg, dict(bone=b_, axis=a_))) for b_, a_, s_ in self.K.PK[name]['drivers']]
+        if snapped:
+            # Apply the requested displacement at the current sample, accounting
+            # for the actual key selected by equivalent-driver merging.
+            key = self.K.PK[name]
+            activation = self.K.pk_weight(self.fit_pose, key)
+            if activation <= 1e-8: raise ValueError('Fit sample is outside its snapped pose key')
+            self.K.add_pose_key(name, key['drivers'], idx, dd / activation)
 def body_sha(BD, nm): return hashlib.sha256(np.ascontiguousarray(np.load(os.path.join(BD, nm + '.npz'))['Vs']).tobytes()).hexdigest()
 if __name__ == '__main__':
+    import sa6_blend as BL
     mode, nm, BD, OD = sys.argv[1:5]; os.makedirs(OD + '/ckpt', exist_ok=True); b = json.load(open(os.path.join(BD, 'bodies.json')))['bodies'][nm]
     art = os.path.join(OD, 'BK_%s.json' % nm)
     if mode == 'eval':
@@ -86,6 +109,7 @@ if __name__ == '__main__':
             nm, r['clean'], t['rig_flips'], t['rig_pen'], t['rig_tears'], t['vol_fail'], t['rigid_max_cm'], t['blend_rig'], t['comp'], r['neutral_max_displacement_cm'],
             r['seconds_eval'], r['peak_mb_eval']), flush=True)
         sys.exit(0)
+    import sa6_pd2_fit as PF, sa6_node_fit as NF
     if os.path.exists(art) and os.environ.get('RETRY') == '1':      # retry of an unconverged bake: continue from the artifact for ROUNDS more rounds
         j = json.load(open(art))
         if not j.get('converged', True):
@@ -222,7 +246,10 @@ if __name__ == '__main__':
             tot = tot0 if rnd == r0 else 0
             for ii, (pn, fr) in enumerate(items):
                 if rnd == r0 and ii < i0: continue
-                spec = [(bb, p, a, dg * fr) for bb, p, a, dg in PS[pn]]; t = time.time(); CURM[0] = (pn, fr) in CLEAR; PF.start_pose(R, P, spec, F, w0, Sv); CUR[0] = pn
+                spec = [(bb, p, a, dg * fr) for bb, p, a, dg in PS[pn]]
+                t = time.time(); CURM[0] = (pn, fr) in CLEAR
+                PF.start_pose(R, P, spec, F, w0, Sv); CUR[0] = pn
+                P.fit_pose = R.pose(spec)
                 n0 = NF.defects(R, P, Sv, spec, F, w0); snap = copy.deepcopy((K.F, K.PK)) if n0 else None
                 a, c, _ = FT.solve_one(R, P, Sv, spec, F, w0, log, pose_key=pk_name(pn, fr) if rnd >= 1 else None); tot += a
                 if n0:
