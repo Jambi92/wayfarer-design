@@ -1,0 +1,145 @@
+{
+ "status": "RP6 RIG PILOT / NOT FROZEN",
+ "name": "END_MUFAHI",
+ "artifact": "BK_END_MUFAHI.json",
+ "gate": {
+  "measure": "frame excursion: max_f max_{f<g<=f+1/30} max_v |rel(g)-rel(f)|, rel = corrected - plain LBS (posed), cm",
+  "frame": "1/30 of the full angle",
+  "grid": "1/240 of the full angle + every driver transition",
+  "pass_rule": "per frame pair and vertex: bake <= max(0.50 cm, prod + 0.05 cm); pass_original: max bake <= max(0.50, max prod)"
+ },
+ "poses": {
+  "elbow_90_xpos": {
+   "n_samples": 249,
+   "full_deg": 90.0,
+   "k_max_cm": 0.18667,
+   "prod": {
+    "frame_excursion_cm": 0.0829,
+    "at": [
+     0.966667,
+     1.0
+    ],
+    "at_deg": [
+     87.0,
+     90.0
+    ],
+    "vertex": 36647,
+    "region": "forearm"
+   },
+   "bake": {
+    "frame_excursion_cm": 0.0924,
+    "at": [
+     0.966667,
+     1.0
+    ],
+    "at_deg": [
+     87.0,
+     90.0
+    ],
+    "vertex": 36647,
+    "region": "forearm"
+   },
+   "k": {
+    "frame_excursion_cm": 0.0283,
+    "at": [
+     0.75,
+     0.783333
+    ],
+    "at_deg": [
+     67.5,
+     70.5
+    ],
+    "vertex": 13568,
+    "region": "elbow"
+   },
+   "limit_cm": 0.5,
+   "pass_original": true,
+   "local": {
+    "worst_excess_cm": -0.4076,
+    "bake_cm": 0.0924,
+    "prod_cm": 0.0829,
+    "allowance_cm": 0.5,
+    "at": [
+     0.966667,
+     1.0
+    ],
+    "at_deg": [
+     87.0,
+     90.0
+    ],
+    "vertex": 36647,
+    "region": "forearm"
+   },
+   "pass": true,
+   "local_failures": [],
+   "seconds": 260.7
+  },
+  "shoulder_abd45_xpos": {
+   "n_samples": 241,
+   "full_deg": 45.0,
+   "k_max_cm": 0.30317,
+   "prod": {
+    "frame_excursion_cm": 0.1351,
+    "at": [
+     0.5625,
+     0.595833
+    ],
+    "at_deg": [
+     25.31,
+     26.81
+    ],
+    "vertex": 16168,
+    "region": "shoulder"
+   },
+   "bake": {
+    "frame_excursion_cm": 0.1364,
+    "at": [
+     0.5625,
+     0.595833
+    ],
+    "at_deg": [
+     25.31,
+     26.81
+    ],
+    "vertex": 4140,
+    "region": "shoulder"
+   },
+   "k": {
+    "frame_excursion_cm": 0.014,
+    "at": [
+     0.0,
+     0.033333
+    ],
+    "at_deg": [
+     0.0,
+     1.5
+    ],
+    "vertex": 64182,
+    "region": "shoulder"
+   },
+   "limit_cm": 0.5,
+   "pass_original": true,
+   "local": {
+    "worst_excess_cm": -0.3636,
+    "bake_cm": 0.1364,
+    "prod_cm": 0.1346,
+    "allowance_cm": 0.5,
+    "at": [
+     0.5625,
+     0.595833
+    ],
+    "at_deg": [
+     25.31,
+     26.81
+    ],
+    "vertex": 4140,
+    "region": "shoulder"
+   },
+   "pass": true,
+   "local_failures": [],
+   "seconds": 146.1
+  }
+ },
+ "seconds": 550.5,
+ "peak_mb": 3563.0
+}

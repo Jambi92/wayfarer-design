@@ -1,0 +1,46 @@
+{
+  "name": "END_MUFAHI",
+  "source": "./aggregate_hip_end_mufahi/BK_END_MUFAHI.json",
+  "pose": "hip_flex70_xpos",
+  "model": "joint_least_squares_end_mufahi",
+  "model_sha256": "03238580ba2d7aa8ae6cb790f3b94183f2cfc258a6b25786d18fe271021a80a6",
+  "source_sha256": "9af1929ba2c94518dc910d16ce333617b2042e7a8a04c7f38c4e8ea5069ce5dc",
+  "method": "Extended broad-key basis with L2 norms of ALL retained sampled violations; no sampled inequality removed",
+  "centres": [
+    0.1,
+    0.25,
+    0.4,
+    0.5,
+    0.65,
+    0.75,
+    0.9,
+    1.0
+  ],
+  "width_fraction": 0.25,
+  "warm_start": "all_frame_end_mufahi\\optimizer_result.npz",
+  "warm_start_sha256": "e6628414f4fde3d20af41ac10a4e4545508540ab93d208bc53a7899730896a0c",
+  "driver_linearity_verified_degrees_per_fraction": 70.0,
+  "sampling_limit": "New motion transitions are on the existing 1/240 grid. Native geometry must additionally sample the new \u00b10.25-degree transition neighbourhoods.",
+  "phases": [
+    {
+      "coordinate_bound_cm": 0.3,
+      "success": false,
+      "message": "The maximum number of function evaluations is exceeded.",
+      "function_evaluations": 250,
+      "cost": 1.0576785207304865e-05,
+      "minimum": -0.001466649100630768
+    },
+    {
+      "coordinate_bound_cm": 0.5,
+      "success": false,
+      "message": "The maximum number of function evaluations is exceeded.",
+      "function_evaluations": 250,
+      "cost": 1.2852608385822925e-07,
+      "minimum": -0.00029665400720391144
+    }
+  ],
+  "minimum": -0.00029665400720391144,
+  "max_key_delta_cm": 0.49685390078653136,
+  "seconds": 16.223144599999614,
+  "native_validation_required": true
+}

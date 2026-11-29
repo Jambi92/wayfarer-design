@@ -1,0 +1,2215 @@
+{
+  "scope": "34-pose local motion coverage; direct evaluations and identity proofs are distinguished",
+  "name": "c1-FAHI@0.625",
+  "artifact": "./dense_trunk_repair_heldout_fahi/BK_c1-FAHI@0.625.json",
+  "artifact_sha256": "657909f1cf7ca42e6c67baee9435d3bd92d94cdc87b8e53a094e6d7d3ad618e4",
+  "artifact_npz_sha256": "bad19e9f79928b6dfab5cb9d795c458036e94ae1d45adcde4918017f800cd4fb",
+  "coverage_complete": true,
+  "clean": false,
+  "poses": {
+    "ankle_dorsi20_xneg": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "ankle_dorsi20_xpos": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "elbow_130_xneg": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 253,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "elbow_130_xpos": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 253,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "elbow_90_xneg": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 248,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "elbow_90_xpos": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 248,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "fist_xneg": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 242,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "fist_xpos": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 242,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "grasp_xneg": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "grasp_xpos": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "hip_flex70_xneg": {
+      "method": "native prior-artifact motion, retained by exact inactive-addition certificate",
+      "source": "./reference_repair_heldout_fahi/motion/MO_c1-FAHI@0.625.s0of3.json",
+      "source_sha256": "a5f1d697607ba22879ddb62253d340ee5fa4adf0401bda3eceb7fb857a2e1489",
+      "pass_native": true,
+      "result": {
+        "n_samples": 241,
+        "full_deg": 70.0,
+        "k_max_cm": 1.42548,
+        "prod": {
+          "frame_excursion_cm": 0.3526,
+          "at": [
+            0.75,
+            0.783333
+          ],
+          "at_deg": [
+            52.5,
+            54.83
+          ],
+          "vertex": 64394,
+          "region": "hip"
+        },
+        "bake": {
+          "frame_excursion_cm": 0.3683,
+          "at": [
+            0.75,
+            0.783333
+          ],
+          "at_deg": [
+            52.5,
+            54.83
+          ],
+          "vertex": 64393,
+          "region": "hip"
+        },
+        "k": {
+          "frame_excursion_cm": 0.2051,
+          "at": [
+            0.5,
+            0.533333
+          ],
+          "at_deg": [
+            35.0,
+            37.33
+          ],
+          "vertex": 50436,
+          "region": "hip"
+        },
+        "limit_cm": 0.5,
+        "pass_original": true,
+        "local": {
+          "worst_excess_cm": -0.1317,
+          "bake_cm": 0.3683,
+          "prod_cm": 0.3452,
+          "allowance_cm": 0.5,
+          "at": [
+            0.75,
+            0.783333
+          ],
+          "at_deg": [
+            52.5,
+            54.83
+          ],
+          "vertex": 64393,
+          "region": "hip"
+        },
+        "pass": true,
+        "local_failures": [],
+        "seconds": 207.7
+      },
+      "reuse_certificate": "dense_trunk_repair_heldout_fahi\\hip_identity_certificate.json",
+      "reuse_certificate_sha256": "589f5c5ebf9743f427eaf13b76999bb1c6bc1ef4d1894a129b043abe641ac888"
+    },
+    "hip_flex70_xpos": {
+      "method": "native prior-artifact motion, retained by exact inactive-addition certificate",
+      "source": "./reference_repair_heldout_fahi/motion/MO_c1-FAHI@0.625.s1of3.json",
+      "source_sha256": "a52e72da0a6c27d27fcef5fdb2c2c1215959ca7f19bc9c840c89dfca3806567c",
+      "pass_native": true,
+      "result": {
+        "n_samples": 241,
+        "full_deg": 70.0,
+        "k_max_cm": 1.43707,
+        "prod": {
+          "frame_excursion_cm": 0.4918,
+          "at": [
+            0.966667,
+            1.0
+          ],
+          "at_deg": [
+            67.67,
+            70.0
+          ],
+          "vertex": 41489,
+          "region": "hip"
+        },
+        "bake": {
+          "frame_excursion_cm": 0.4896,
+          "at": [
+            0.966667,
+            1.0
+          ],
+          "at_deg": [
+            67.67,
+            70.0
+          ],
+          "vertex": 41489,
+          "region": "hip"
+        },
+        "k": {
+          "frame_excursion_cm": 0.2031,
+          "at": [
+            0.5,
+            0.533333
+          ],
+          "at_deg": [
+            35.0,
+            37.33
+          ],
+          "vertex": 33143,
+          "region": "pelvis"
+        },
+        "limit_cm": 0.5,
+        "pass_original": true,
+        "local": {
+          "worst_excess_cm": -0.039,
+          "bake_cm": 0.4612,
+          "prod_cm": 0.4503,
+          "allowance_cm": 0.5003,
+          "at": [
+            0.95,
+            0.983333
+          ],
+          "at_deg": [
+            66.5,
+            68.83
+          ],
+          "vertex": 16656,
+          "region": "hip"
+        },
+        "pass": true,
+        "local_failures": [],
+        "seconds": 209.1
+      },
+      "reuse_certificate": "dense_trunk_repair_heldout_fahi\\hip_identity_certificate.json",
+      "reuse_certificate_sha256": "589f5c5ebf9743f427eaf13b76999bb1c6bc1ef4d1894a129b043abe641ac888"
+    },
+    "jaw_open_20": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "knee_90_xneg": {
+      "method": "native sa6_bake_motion",
+      "source": "./dense_trunk_repair_heldout_fahi/active_motion/MO_c1-FAHI@0.625.s0of3.json",
+      "source_sha256": "7a19174aa26d2ab3c8215ac0fff75d6be4bf4df19e449926cca032df690f1eed",
+      "pass_native": true,
+      "result": {
+        "n_samples": 241,
+        "full_deg": 90.0,
+        "k_max_cm": 0.60587,
+        "prod": {
+          "frame_excursion_cm": 0.2176,
+          "at": [
+            0.966667,
+            1.0
+          ],
+          "at_deg": [
+            87.0,
+            90.0
+          ],
+          "vertex": 35362,
+          "region": "shin"
+        },
+        "bake": {
+          "frame_excursion_cm": 0.2176,
+          "at": [
+            0.966667,
+            1.0
+          ],
+          "at_deg": [
+            87.0,
+            90.0
+          ],
+          "vertex": 35362,
+          "region": "shin"
+        },
+        "k": {
+          "frame_excursion_cm": 0.0227,
+          "at": [
+            0.0,
+            0.033333
+          ],
+          "at_deg": [
+            0.0,
+            3.0
+          ],
+          "vertex": 50510,
+          "region": "knee"
+        },
+        "limit_cm": 0.5,
+        "pass_original": true,
+        "local": {
+          "worst_excess_cm": -0.2824,
+          "bake_cm": 0.2176,
+          "prod_cm": 0.2176,
+          "allowance_cm": 0.5,
+          "at": [
+            0.966667,
+            1.0
+          ],
+          "at_deg": [
+            87.0,
+            90.0
+          ],
+          "vertex": 35362,
+          "region": "shin"
+        },
+        "pass": true,
+        "local_failures": [],
+        "seconds": 192.0
+      }
+    },
+    "knee_90_xpos": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "lower_axial_flex_25": {
+      "method": "native sa6_bake_motion",
+      "source": "./dense_trunk_repair_heldout_fahi/active_motion/MO_c1-FAHI@0.625.s1of3.json",
+      "source_sha256": "4767c23d75421ce13bbb97aa7ea2d2b61b5f5945983561022a4558e5063e943b",
+      "pass_native": true,
+      "result": {
+        "n_samples": 241,
+        "full_deg": 25.0,
+        "k_max_cm": 0.30077,
+        "prod": {
+          "frame_excursion_cm": 0.1365,
+          "at": [
+            0.75,
+            0.783333
+          ],
+          "at_deg": [
+            18.75,
+            19.58
+          ],
+          "vertex": 3052,
+          "region": "trunk"
+        },
+        "bake": {
+          "frame_excursion_cm": 0.1367,
+          "at": [
+            0.75,
+            0.783333
+          ],
+          "at_deg": [
+            18.75,
+            19.58
+          ],
+          "vertex": 3052,
+          "region": "trunk"
+        },
+        "k": {
+          "frame_excursion_cm": 0.0112,
+          "at": [
+            0.0,
+            0.033333
+          ],
+          "at_deg": [
+            0.0,
+            0.83
+          ],
+          "vertex": 28538,
+          "region": "pelvis"
+        },
+        "limit_cm": 0.5,
+        "pass_original": true,
+        "local": {
+          "worst_excess_cm": -0.3633,
+          "bake_cm": 0.1367,
+          "prod_cm": 0.1365,
+          "allowance_cm": 0.5,
+          "at": [
+            0.75,
+            0.783333
+          ],
+          "at_deg": [
+            18.75,
+            19.58
+          ],
+          "vertex": 3052,
+          "region": "trunk"
+        },
+        "pass": true,
+        "local_failures": [],
+        "seconds": 195.1
+      }
+    },
+    "neck_flex_30": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "neck_rot_40": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "shoulder_abd45_xneg": {
+      "method": "native sa6_bake_motion",
+      "source": "./dense_trunk_repair_heldout_fahi/active_motion/MO_c1-FAHI@0.625.s2of3.json",
+      "source_sha256": "5a922f62a6f94a27fadf15ca0a5717d2bb87d87ee087d3e25e3e683701eb1357",
+      "pass_native": true,
+      "result": {
+        "n_samples": 243,
+        "full_deg": 45.0,
+        "k_max_cm": 2.84716,
+        "prod": {
+          "frame_excursion_cm": 0.0931,
+          "at": [
+            0.0,
+            0.033333
+          ],
+          "at_deg": [
+            0.0,
+            1.5
+          ],
+          "vertex": 32527,
+          "region": "trunk"
+        },
+        "bake": {
+          "frame_excursion_cm": 0.0866,
+          "at": [
+            0.754167,
+            0.7875
+          ],
+          "at_deg": [
+            33.94,
+            35.44
+          ],
+          "vertex": 40488,
+          "region": "trunk"
+        },
+        "k": {
+          "frame_excursion_cm": 0.1158,
+          "at": [
+            0.0,
+            0.033333
+          ],
+          "at_deg": [
+            0.0,
+            1.5
+          ],
+          "vertex": 16263,
+          "region": "shoulder"
+        },
+        "limit_cm": 0.5,
+        "pass_original": true,
+        "local": {
+          "worst_excess_cm": -0.4134,
+          "bake_cm": 0.0866,
+          "prod_cm": 0.084,
+          "allowance_cm": 0.5,
+          "at": [
+            0.754167,
+            0.7875
+          ],
+          "at_deg": [
+            33.94,
+            35.44
+          ],
+          "vertex": 40488,
+          "region": "trunk"
+        },
+        "pass": true,
+        "local_failures": [],
+        "seconds": 205.8
+      }
+    },
+    "shoulder_abd45_xpos": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 244,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "shoulder_abd90_xneg": {
+      "method": "native sa6_bake_motion",
+      "source": "./dense_trunk_repair_heldout_fahi/active_motion/MO_c1-FAHI@0.625.s0of3.json",
+      "source_sha256": "7a19174aa26d2ab3c8215ac0fff75d6be4bf4df19e449926cca032df690f1eed",
+      "pass_native": false,
+      "result": {
+        "n_samples": 248,
+        "full_deg": 90.0,
+        "k_max_cm": 2.85222,
+        "prod": {
+          "frame_excursion_cm": 0.7024,
+          "at": [
+            0.504167,
+            0.5375
+          ],
+          "at_deg": [
+            45.38,
+            48.38
+          ],
+          "vertex": 40660,
+          "region": "shoulder"
+        },
+        "bake": {
+          "frame_excursion_cm": 0.8428,
+          "at": [
+            0.7,
+            0.733333
+          ],
+          "at_deg": [
+            63.0,
+            66.0
+          ],
+          "vertex": 30482,
+          "region": "shoulder"
+        },
+        "k": {
+          "frame_excursion_cm": 0.4022,
+          "at": [
+            0.5,
+            0.533333
+          ],
+          "at_deg": [
+            45.0,
+            48.0
+          ],
+          "vertex": 16260,
+          "region": "trunk"
+        },
+        "limit_cm": 0.7024,
+        "pass_original": false,
+        "local": {
+          "worst_excess_cm": 0.1601,
+          "bake_cm": 0.6796,
+          "prod_cm": 0.4695,
+          "allowance_cm": 0.5195,
+          "at": [
+            0.725,
+            0.758333
+          ],
+          "at_deg": [
+            65.25,
+            68.25
+          ],
+          "vertex": 50729,
+          "region": "shoulder"
+        },
+        "pass": false,
+        "local_failures": [
+          {
+            "vertex": 58,
+            "worst_excess_cm": 0.15897494554519653
+          },
+          {
+            "vertex": 614,
+            "worst_excess_cm": 0.021799981594085693
+          },
+          {
+            "vertex": 615,
+            "worst_excess_cm": 0.09599339962005615
+          },
+          {
+            "vertex": 616,
+            "worst_excess_cm": 0.056406617164611816
+          },
+          {
+            "vertex": 1131,
+            "worst_excess_cm": 0.14132046699523926
+          },
+          {
+            "vertex": 1134,
+            "worst_excess_cm": 0.12379497289657593
+          },
+          {
+            "vertex": 1136,
+            "worst_excess_cm": 0.140519917011261
+          },
+          {
+            "vertex": 1139,
+            "worst_excess_cm": 0.07828688621520996
+          },
+          {
+            "vertex": 2244,
+            "worst_excess_cm": 0.05118370056152344
+          },
+          {
+            "vertex": 2246,
+            "worst_excess_cm": 0.025131285190582275
+          },
+          {
+            "vertex": 2247,
+            "worst_excess_cm": 0.03373008966445923
+          },
+          {
+            "vertex": 2248,
+            "worst_excess_cm": 0.09829527139663696
+          },
+          {
+            "vertex": 2249,
+            "worst_excess_cm": 0.03385508060455322
+          },
+          {
+            "vertex": 2251,
+            "worst_excess_cm": 0.012559056282043457
+          },
+          {
+            "vertex": 3601,
+            "worst_excess_cm": 0.09741824865341187
+          },
+          {
+            "vertex": 3602,
+            "worst_excess_cm": 0.12995004653930664
+          },
+          {
+            "vertex": 3610,
+            "worst_excess_cm": 0.03961211442947388
+          },
+          {
+            "vertex": 4229,
+            "worst_excess_cm": 0.05923902988433838
+          },
+          {
+            "vertex": 4232,
+            "worst_excess_cm": 0.1555129885673523
+          },
+          {
+            "vertex": 4233,
+            "worst_excess_cm": 0.1483665108680725
+          },
+          {
+            "vertex": 4234,
+            "worst_excess_cm": 0.13745486736297607
+          },
+          {
+            "vertex": 4235,
+            "worst_excess_cm": 0.155711829662323
+          },
+          {
+            "vertex": 4237,
+            "worst_excess_cm": 0.0716104507446289
+          },
+          {
+            "vertex": 4240,
+            "worst_excess_cm": 0.05654364824295044
+          },
+          {
+            "vertex": 6478,
+            "worst_excess_cm": 0.0624963641166687
+          },
+          {
+            "vertex": 6480,
+            "worst_excess_cm": 0.04495328664779663
+          },
+          {
+            "vertex": 6481,
+            "worst_excess_cm": 0.12232011556625366
+          },
+          {
+            "vertex": 6482,
+            "worst_excess_cm": 0.06888443231582642
+          },
+          {
+            "vertex": 6483,
+            "worst_excess_cm": 0.10114377737045288
+          },
+          {
+            "vertex": 6484,
+            "worst_excess_cm": 0.07138663530349731
+          },
+          {
+            "vertex": 6485,
+            "worst_excess_cm": 0.06554287672042847
+          },
+          {
+            "vertex": 6486,
+            "worst_excess_cm": 0.08245348930358887
+          },
+          {
+            "vertex": 6487,
+            "worst_excess_cm": 0.019563138484954834
+          },
+          {
+            "vertex": 6488,
+            "worst_excess_cm": 0.0387190580368042
+          },
+          {
+            "vertex": 8269,
+            "worst_excess_cm": 0.09763014316558838
+          },
+          {
+            "vertex": 8270,
+            "worst_excess_cm": 0.1264631748199463
+          },
+          {
+            "vertex": 8274,
+            "worst_excess_cm": 0.016767382621765137
+          },
+          {
+            "vertex": 8275,
+            "worst_excess_cm": 0.021280884742736816
+          },
+          {
+            "vertex": 8276,
+            "worst_excess_cm": 0.126273512840271
+          },
+          {
+            "vertex": 8279,
+            "worst_excess_cm": 0.13993072509765625
+          },
+          {
+            "vertex": 8280,
+            "worst_excess_cm": 0.14649838209152222
+          },
+          {
+            "vertex": 8285,
+            "worst_excess_cm": 0.11103677749633789
+          },
+          {
+            "vertex": 8286,
+            "worst_excess_cm": 0.03253906965255737
+          },
+          {
+            "vertex": 10508,
+            "worst_excess_cm": 0.05625098943710327
+          },
+          {
+            "vertex": 10511,
+            "worst_excess_cm": 0.05230969190597534
+          },
+          {
+            "vertex": 10512,
+            "worst_excess_cm": 0.001698911190032959
+          },
+          {
+            "vertex": 10513,
+            "worst_excess_cm": 0.013236403465270996
+          },
+          {
+            "vertex": 10515,
+            "worst_excess_cm": 0.11517530679702759
+          },
+          {
+            "vertex": 10516,
+            "worst_excess_cm": 0.07509446144104004
+          },
+          {
+            "vertex": 10517,
+            "worst_excess_cm": 0.011451363563537598
+          },
+          {
+            "vertex": 10518,
+            "worst_excess_cm": 0.04220855236053467
+          },
+          {
+            "vertex": 10521,
+            "worst_excess_cm": 0.027505218982696533
+          },
+          {
+            "vertex": 12056,
+            "worst_excess_cm": 0.012838900089263916
+          },
+          {
+            "vertex": 12057,
+            "worst_excess_cm": 0.09544724225997925
+          },
+          {
+            "vertex": 12618,
+            "worst_excess_cm": 0.12205630540847778
+          },
+          {
+            "vertex": 12619,
+            "worst_excess_cm": 0.024820685386657715
+          },
+          {
+            "vertex": 13060,
+            "worst_excess_cm": 0.14204418659210205
+          },
+          {
+            "vertex": 13621,
+            "worst_excess_cm": 0.0974569320678711
+          },
+          {
+            "vertex": 13622,
+            "worst_excess_cm": 0.09769183397293091
+          },
+          {
+            "vertex": 14625,
+            "worst_excess_cm": 0.157390296459198
+          },
+          {
+            "vertex": 14626,
+            "worst_excess_cm": 0.09773707389831543
+          },
+          {
+            "vertex": 14632,
+            "worst_excess_cm": 0.07133227586746216
+          },
+          {
+            "vertex": 14633,
+            "worst_excess_cm": 0.04541182518005371
+          },
+          {
+            "vertex": 14634,
+            "worst_excess_cm": 0.060655176639556885
+          },
+          {
+            "vertex": 15629,
+            "worst_excess_cm": 0.04798078536987305
+          },
+          {
+            "vertex": 15630,
+            "worst_excess_cm": 0.14891397953033447
+          },
+          {
+            "vertex": 15638,
+            "worst_excess_cm": 0.0797986388206482
+          },
+          {
+            "vertex": 15639,
+            "worst_excess_cm": 0.0095786452293396
+          },
+          {
+            "vertex": 16260,
+            "worst_excess_cm": 0.1586894392967224
+          },
+          {
+            "vertex": 16261,
+            "worst_excess_cm": 0.15321052074432373
+          },
+          {
+            "vertex": 16262,
+            "worst_excess_cm": 0.1545286774635315
+          },
+          {
+            "vertex": 16263,
+            "worst_excess_cm": 0.15848195552825928
+          },
+          {
+            "vertex": 16265,
+            "worst_excess_cm": 0.0039504170417785645
+          },
+          {
+            "vertex": 16268,
+            "worst_excess_cm": 0.01595395803451538
+          },
+          {
+            "vertex": 18506,
+            "worst_excess_cm": 0.04411858320236206
+          },
+          {
+            "vertex": 18508,
+            "worst_excess_cm": 0.0417633056640625
+          },
+          {
+            "vertex": 18509,
+            "worst_excess_cm": 0.10836601257324219
+          },
+          {
+            "vertex": 18510,
+            "worst_excess_cm": 0.08484864234924316
+          },
+          {
+            "vertex": 18511,
+            "worst_excess_cm": 0.102389395236969
+          },
+          {
+            "vertex": 18512,
+            "worst_excess_cm": 0.08631402254104614
+          },
+          {
+            "vertex": 18513,
+            "worst_excess_cm": 0.060692012310028076
+          },
+          {
+            "vertex": 18514,
+            "worst_excess_cm": 0.07058453559875488
+          },
+          {
+            "vertex": 18515,
+            "worst_excess_cm": 0.04002797603607178
+          },
+          {
+            "vertex": 18516,
+            "worst_excess_cm": 0.050563037395477295
+          },
+          {
+            "vertex": 20577,
+            "worst_excess_cm": 0.11888891458511353
+          },
+          {
+            "vertex": 20578,
+            "worst_excess_cm": 0.15153104066848755
+          },
+          {
+            "vertex": 20579,
+            "worst_excess_cm": 0.13725054264068604
+          },
+          {
+            "vertex": 20580,
+            "worst_excess_cm": 0.13574093580245972
+          },
+          {
+            "vertex": 20589,
+            "worst_excess_cm": 0.13755357265472412
+          },
+          {
+            "vertex": 20590,
+            "worst_excess_cm": 0.1085461974143982
+          },
+          {
+            "vertex": 20591,
+            "worst_excess_cm": 0.1037590503692627
+          },
+          {
+            "vertex": 20592,
+            "worst_excess_cm": 0.12654715776443481
+          },
+          {
+            "vertex": 20593,
+            "worst_excess_cm": 0.05069160461425781
+          },
+          {
+            "vertex": 20597,
+            "worst_excess_cm": 0.1511915922164917
+          },
+          {
+            "vertex": 20598,
+            "worst_excess_cm": 0.13410604000091553
+          },
+          {
+            "vertex": 20599,
+            "worst_excess_cm": 0.13805091381072998
+          },
+          {
+            "vertex": 20600,
+            "worst_excess_cm": 0.13774609565734863
+          },
+          {
+            "vertex": 20609,
+            "worst_excess_cm": 0.06233227252960205
+          },
+          {
+            "vertex": 20610,
+            "worst_excess_cm": 0.08294737339019775
+          },
+          {
+            "vertex": 20611,
+            "worst_excess_cm": 0.09865033626556396
+          },
+          {
+            "vertex": 20612,
+            "worst_excess_cm": 0.058241069316864014
+          },
+          {
+            "vertex": 25041,
+            "worst_excess_cm": 0.02133023738861084
+          },
+          {
+            "vertex": 25042,
+            "worst_excess_cm": 0.07161420583724976
+          },
+          {
+            "vertex": 25043,
+            "worst_excess_cm": 0.008980095386505127
+          },
+          {
+            "vertex": 25044,
+            "worst_excess_cm": 0.07467013597488403
+          },
+          {
+            "vertex": 25050,
+            "worst_excess_cm": 0.04939311742782593
+          },
+          {
+            "vertex": 25051,
+            "worst_excess_cm": 0.03613239526748657
+          },
+          {
+            "vertex": 25052,
+            "worst_excess_cm": 0.016271650791168213
+          },
+          {
+            "vertex": 25053,
+            "worst_excess_cm": 0.040569007396698
+          },
+          {
+            "vertex": 25055,
+            "worst_excess_cm": 0.02847421169281006
+          },
+          {
+            "vertex": 25056,
+            "worst_excess_cm": 0.01834815740585327
+          },
+          {
+            "vertex": 25057,
+            "worst_excess_cm": 0.10204505920410156
+          },
+          {
+            "vertex": 25058,
+            "worst_excess_cm": 0.09169226884841919
+          },
+          {
+            "vertex": 25059,
+            "worst_excess_cm": 0.10769093036651611
+          },
+          {
+            "vertex": 25060,
+            "worst_excess_cm": 0.09163039922714233
+          },
+          {
+            "vertex": 25061,
+            "worst_excess_cm": 0.05333912372589111
+          },
+          {
+            "vertex": 25062,
+            "worst_excess_cm": 0.013450682163238525
+          },
+          {
+            "vertex": 25063,
+            "worst_excess_cm": 0.024463355541229248
+          },
+          {
+            "vertex": 25064,
+            "worst_excess_cm": 0.039651334285736084
+          },
+          {
+            "vertex": 25065,
+            "worst_excess_cm": 0.0005449056625366211
+          },
+          {
+            "vertex": 25069,
+            "worst_excess_cm": 0.02584695816040039
+          },
+          {
+            "vertex": 25070,
+            "worst_excess_cm": 0.0009158849716186523
+          },
+          {
+            "vertex": 25071,
+            "worst_excess_cm": 0.020567715167999268
+          },
+          {
+            "vertex": 25072,
+            "worst_excess_cm": 0.00366896390914917
+          },
+          {
+            "vertex": 28233,
+            "worst_excess_cm": 0.03605377674102783
+          },
+          {
+            "vertex": 30477,
+            "worst_excess_cm": 0.1128770112991333
+          },
+          {
+            "vertex": 30478,
+            "worst_excess_cm": 0.07366448640823364
+          },
+          {
+            "vertex": 30479,
+            "worst_excess_cm": 0.12183845043182373
+          },
+          {
+            "vertex": 30480,
+            "worst_excess_cm": 0.07225221395492554
+          },
+          {
+            "vertex": 30481,
+            "worst_excess_cm": 0.1303601861000061
+          },
+          {
+            "vertex": 30482,
+            "worst_excess_cm": 0.1457136869430542
+          },
+          {
+            "vertex": 30483,
+            "worst_excess_cm": 0.12035399675369263
+          },
+          {
+            "vertex": 30484,
+            "worst_excess_cm": 0.12498563528060913
+          },
+          {
+            "vertex": 30487,
+            "worst_excess_cm": 0.00026673078536987305
+          },
+          {
+            "vertex": 30505,
+            "worst_excess_cm": 0.015479862689971924
+          },
+          {
+            "vertex": 30513,
+            "worst_excess_cm": 0.058499038219451904
+          },
+          {
+            "vertex": 30514,
+            "worst_excess_cm": 0.042030274868011475
+          },
+          {
+            "vertex": 30515,
+            "worst_excess_cm": 0.035368263721466064
+          },
+          {
+            "vertex": 30516,
+            "worst_excess_cm": 0.0196835994720459
+          },
+          {
+            "vertex": 32517,
+            "worst_excess_cm": 0.04447048902511597
+          },
+          {
+            "vertex": 32518,
+            "worst_excess_cm": 0.057913005352020264
+          },
+          {
+            "vertex": 32523,
+            "worst_excess_cm": 0.15331494808197021
+          },
+          {
+            "vertex": 32524,
+            "worst_excess_cm": 0.1593163013458252
+          },
+          {
+            "vertex": 32525,
+            "worst_excess_cm": 0.14450782537460327
+          },
+          {
+            "vertex": 32526,
+            "worst_excess_cm": 0.1501680612564087
+          },
+          {
+            "vertex": 32527,
+            "worst_excess_cm": 0.12057393789291382
+          },
+          {
+            "vertex": 32528,
+            "worst_excess_cm": 0.14406609535217285
+          },
+          {
+            "vertex": 32529,
+            "worst_excess_cm": 0.15175241231918335
+          },
+          {
+            "vertex": 32530,
+            "worst_excess_cm": 0.14976149797439575
+          },
+          {
+            "vertex": 32533,
+            "worst_excess_cm": 0.0035318732261657715
+          },
+          {
+            "vertex": 32534,
+            "worst_excess_cm": 0.09549105167388916
+          },
+          {
+            "vertex": 32539,
+            "worst_excess_cm": 0.07776331901550293
+          },
+          {
+            "vertex": 32540,
+            "worst_excess_cm": 0.02983248233795166
+          },
+          {
+            "vertex": 37034,
+            "worst_excess_cm": 0.0014633536338806152
+          },
+          {
+            "vertex": 37039,
+            "worst_excess_cm": 0.025493860244750977
+          },
+          {
+            "vertex": 37040,
+            "worst_excess_cm": 0.07484221458435059
+          },
+          {
+            "vertex": 37043,
+            "worst_excess_cm": 0.06153589487075806
+          },
+          {
+            "vertex": 37044,
+            "worst_excess_cm": 0.02289968729019165
+          },
+          {
+            "vertex": 37045,
+            "worst_excess_cm": 0.12320643663406372
+          },
+          {
+            "vertex": 37046,
+            "worst_excess_cm": 0.10948002338409424
+          },
+          {
+            "vertex": 37047,
+            "worst_excess_cm": 0.08449792861938477
+          },
+          {
+            "vertex": 37048,
+            "worst_excess_cm": 0.06051582098007202
+          },
+          {
+            "vertex": 37049,
+            "worst_excess_cm": 0.11137419939041138
+          },
+          {
+            "vertex": 37050,
+            "worst_excess_cm": 0.09440165758132935
+          },
+          {
+            "vertex": 37051,
+            "worst_excess_cm": 0.06060147285461426
+          },
+          {
+            "vertex": 37052,
+            "worst_excess_cm": 0.07701396942138672
+          },
+          {
+            "vertex": 37053,
+            "worst_excess_cm": 0.04402858018875122
+          },
+          {
+            "vertex": 37054,
+            "worst_excess_cm": 0.08240294456481934
+          },
+          {
+            "vertex": 37055,
+            "worst_excess_cm": 0.08956974744796753
+          },
+          {
+            "vertex": 37056,
+            "worst_excess_cm": 0.07536613941192627
+          },
+          {
+            "vertex": 37057,
+            "worst_excess_cm": 0.021092236042022705
+          },
+          {
+            "vertex": 37058,
+            "worst_excess_cm": 0.01689821481704712
+          },
+          {
+            "vertex": 37059,
+            "worst_excess_cm": 0.05056554079055786
+          },
+          {
+            "vertex": 37060,
+            "worst_excess_cm": 0.023807525634765625
+          },
+          {
+            "vertex": 40637,
+            "worst_excess_cm": 0.058627188205718994
+          },
+          {
+            "vertex": 40638,
+            "worst_excess_cm": 0.12668251991271973
+          },
+          {
+            "vertex": 40639,
+            "worst_excess_cm": 0.14425528049468994
+          },
+          {
+            "vertex": 40640,
+            "worst_excess_cm": 0.1033165454864502
+          },
+          {
+            "vertex": 40647,
+            "worst_excess_cm": 0.004660844802856445
+          },
+          {
+            "vertex": 40648,
+            "worst_excess_cm": 0.027865946292877197
+          },
+          {
+            "vertex": 40649,
+            "worst_excess_cm": 0.061804234981536865
+          },
+          {
+            "vertex": 40651,
+            "worst_excess_cm": 0.11207693815231323
+          },
+          {
+            "vertex": 40652,
+            "worst_excess_cm": 0.1425248384475708
+          },
+          {
+            "vertex": 40653,
+            "worst_excess_cm": 0.06588572263717651
+          },
+          {
+            "vertex": 40655,
+            "worst_excess_cm": 0.0007301568984985352
+          },
+          {
+            "vertex": 40657,
+            "worst_excess_cm": 0.12315458059310913
+          },
+          {
+            "vertex": 40658,
+            "worst_excess_cm": 0.15070152282714844
+          },
+          {
+            "vertex": 40659,
+            "worst_excess_cm": 0.1367073655128479
+          },
+          {
+            "vertex": 40660,
+            "worst_excess_cm": 0.1483481526374817
+          },
+          {
+            "vertex": 40669,
+            "worst_excess_cm": 0.10957413911819458
+          },
+          {
+            "vertex": 40670,
+            "worst_excess_cm": 0.1025952696800232
+          },
+          {
+            "vertex": 40671,
+            "worst_excess_cm": 0.02339804172515869
+          },
+          {
+            "vertex": 40672,
+            "worst_excess_cm": 0.0247228741645813
+          },
+          {
+            "vertex": 45115,
+            "worst_excess_cm": 0.07433843612670898
+          },
+          {
+            "vertex": 45116,
+            "worst_excess_cm": 0.023743867874145508
+          },
+          {
+            "vertex": 45121,
+            "worst_excess_cm": 0.020035862922668457
+          },
+          {
+            "vertex": 45122,
+            "worst_excess_cm": 0.07756495475769043
+          },
+          {
+            "vertex": 45123,
+            "worst_excess_cm": 0.025059640407562256
+          },
+          {
+            "vertex": 45126,
+            "worst_excess_cm": 0.06075018644332886
+          },
+          {
+            "vertex": 45129,
+            "worst_excess_cm": 0.11913621425628662
+          },
+          {
+            "vertex": 45130,
+            "worst_excess_cm": 0.1066928505897522
+          },
+          {
+            "vertex": 45131,
+            "worst_excess_cm": 0.06893157958984375
+          },
+          {
+            "vertex": 45132,
+            "worst_excess_cm": 0.07881581783294678
+          },
+          {
+            "vertex": 45134,
+            "worst_excess_cm": 0.028570830821990967
+          },
+          {
+            "vertex": 45135,
+            "worst_excess_cm": 0.02109706401824951
+          },
+          {
+            "vertex": 45136,
+            "worst_excess_cm": 0.06217515468597412
+          },
+          {
+            "vertex": 45141,
+            "worst_excess_cm": 0.012346148490905762
+          },
+          {
+            "vertex": 45142,
+            "worst_excess_cm": 0.044515252113342285
+          },
+          {
+            "vertex": 45144,
+            "worst_excess_cm": 0.0006107687950134277
+          },
+          {
+            "vertex": 48161,
+            "worst_excess_cm": 0.1506856083869934
+          },
+          {
+            "vertex": 48722,
+            "worst_excess_cm": 0.11355912685394287
+          },
+          {
+            "vertex": 48723,
+            "worst_excess_cm": 0.043139100074768066
+          },
+          {
+            "vertex": 49164,
+            "worst_excess_cm": 0.15414750576019287
+          },
+          {
+            "vertex": 49724,
+            "worst_excess_cm": 0.019411206245422363
+          },
+          {
+            "vertex": 49725,
+            "worst_excess_cm": 0.09721744060516357
+          },
+          {
+            "vertex": 49726,
+            "worst_excess_cm": 0.07613587379455566
+          },
+          {
+            "vertex": 50729,
+            "worst_excess_cm": 0.160081148147583
+          },
+          {
+            "vertex": 50730,
+            "worst_excess_cm": 0.07501858472824097
+          },
+          {
+            "vertex": 50736,
+            "worst_excess_cm": 0.06150197982788086
+          },
+          {
+            "vertex": 50737,
+            "worst_excess_cm": 0.07875025272369385
+          },
+          {
+            "vertex": 50738,
+            "worst_excess_cm": 0.06391161680221558
+          },
+          {
+            "vertex": 51734,
+            "worst_excess_cm": 0.15248584747314453
+          },
+          {
+            "vertex": 51741,
+            "worst_excess_cm": 0.01597893238067627
+          },
+          {
+            "vertex": 51742,
+            "worst_excess_cm": 0.09163439273834229
+          },
+          {
+            "vertex": 51743,
+            "worst_excess_cm": 0.03535717725753784
+          },
+          {
+            "vertex": 52176,
+            "worst_excess_cm": 0.09860432147979736
+          },
+          {
+            "vertex": 52177,
+            "worst_excess_cm": 0.1336902379989624
+          },
+          {
+            "vertex": 52737,
+            "worst_excess_cm": 0.00817018747329712
+          },
+          {
+            "vertex": 52738,
+            "worst_excess_cm": 0.1126178503036499
+          },
+          {
+            "vertex": 53180,
+            "worst_excess_cm": 0.06253814697265625
+          },
+          {
+            "vertex": 53741,
+            "worst_excess_cm": 0.12175208330154419
+          },
+          {
+            "vertex": 53742,
+            "worst_excess_cm": 0.09931612014770508
+          },
+          {
+            "vertex": 53749,
+            "worst_excess_cm": 0.005269765853881836
+          },
+          {
+            "vertex": 53750,
+            "worst_excess_cm": 0.007066547870635986
+          },
+          {
+            "vertex": 54745,
+            "worst_excess_cm": 0.1482195258140564
+          },
+          {
+            "vertex": 54746,
+            "worst_excess_cm": 0.11191564798355103
+          },
+          {
+            "vertex": 54752,
+            "worst_excess_cm": 0.08061158657073975
+          },
+          {
+            "vertex": 54753,
+            "worst_excess_cm": 0.04143732786178589
+          },
+          {
+            "vertex": 54754,
+            "worst_excess_cm": 0.08469516038894653
+          },
+          {
+            "vertex": 55750,
+            "worst_excess_cm": 0.14555621147155762
+          },
+          {
+            "vertex": 55751,
+            "worst_excess_cm": 0.0445556640625
+          },
+          {
+            "vertex": 55757,
+            "worst_excess_cm": 0.021904349327087402
+          },
+          {
+            "vertex": 55758,
+            "worst_excess_cm": 0.059893786907196045
+          },
+          {
+            "vertex": 55759,
+            "worst_excess_cm": 0.012372732162475586
+          },
+          {
+            "vertex": 56192,
+            "worst_excess_cm": 0.00574946403503418
+          },
+          {
+            "vertex": 56753,
+            "worst_excess_cm": 0.04115527868270874
+          },
+          {
+            "vertex": 56754,
+            "worst_excess_cm": 0.13840436935424805
+          },
+          {
+            "vertex": 56755,
+            "worst_excess_cm": 0.00030303001403808594
+          },
+          {
+            "vertex": 56762,
+            "worst_excess_cm": 0.0213010311126709
+          },
+          {
+            "vertex": 57196,
+            "worst_excess_cm": 0.05713397264480591
+          },
+          {
+            "vertex": 57757,
+            "worst_excess_cm": 0.10104590654373169
+          },
+          {
+            "vertex": 57758,
+            "worst_excess_cm": 0.1179465651512146
+          },
+          {
+            "vertex": 57766,
+            "worst_excess_cm": 0.016611814498901367
+          },
+          {
+            "vertex": 58761,
+            "worst_excess_cm": 0.13278663158416748
+          },
+          {
+            "vertex": 58762,
+            "worst_excess_cm": 0.11858946084976196
+          },
+          {
+            "vertex": 58768,
+            "worst_excess_cm": 0.04056769609451294
+          },
+          {
+            "vertex": 58769,
+            "worst_excess_cm": 0.008060932159423828
+          },
+          {
+            "vertex": 58770,
+            "worst_excess_cm": 0.05161923170089722
+          },
+          {
+            "vertex": 59765,
+            "worst_excess_cm": 0.0890268087387085
+          },
+          {
+            "vertex": 59766,
+            "worst_excess_cm": 0.1422939896583557
+          },
+          {
+            "vertex": 59774,
+            "worst_excess_cm": 0.061627864837646484
+          },
+          {
+            "vertex": 60209,
+            "worst_excess_cm": 0.029658973217010498
+          },
+          {
+            "vertex": 60770,
+            "worst_excess_cm": 0.12957513332366943
+          },
+          {
+            "vertex": 60771,
+            "worst_excess_cm": 0.057588934898376465
+          },
+          {
+            "vertex": 60778,
+            "worst_excess_cm": 0.018627643585205078
+          },
+          {
+            "vertex": 61212,
+            "worst_excess_cm": 0.14838600158691406
+          },
+          {
+            "vertex": 61213,
+            "worst_excess_cm": 0.05845904350280762
+          },
+          {
+            "vertex": 61772,
+            "worst_excess_cm": 0.022519707679748535
+          },
+          {
+            "vertex": 61773,
+            "worst_excess_cm": 0.06417053937911987
+          },
+          {
+            "vertex": 61774,
+            "worst_excess_cm": 0.10042273998260498
+          },
+          {
+            "vertex": 62777,
+            "worst_excess_cm": 0.1489214301109314
+          },
+          {
+            "vertex": 62778,
+            "worst_excess_cm": 0.08683085441589355
+          },
+          {
+            "vertex": 62784,
+            "worst_excess_cm": 0.053725361824035645
+          },
+          {
+            "vertex": 62785,
+            "worst_excess_cm": 0.04309892654418945
+          },
+          {
+            "vertex": 62786,
+            "worst_excess_cm": 0.03585207462310791
+          },
+          {
+            "vertex": 63781,
+            "worst_excess_cm": 0.11217677593231201
+          },
+          {
+            "vertex": 63782,
+            "worst_excess_cm": 0.1402760148048401
+          },
+          {
+            "vertex": 63788,
+            "worst_excess_cm": 0.041106462478637695
+          },
+          {
+            "vertex": 63790,
+            "worst_excess_cm": 0.0947611927986145
+          }
+        ],
+        "seconds": 402.3
+      }
+    },
+    "shoulder_abd90_xpos": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 248,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "shoulder_flex60_xneg": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 242,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "shoulder_flex60_xpos": {
+      "method": "native sa6_bake_motion",
+      "source": "./dense_trunk_repair_heldout_fahi/active_motion/MO_c1-FAHI@0.625.s1of3.json",
+      "source_sha256": "4767c23d75421ce13bbb97aa7ea2d2b61b5f5945983561022a4558e5063e943b",
+      "pass_native": true,
+      "result": {
+        "n_samples": 243,
+        "full_deg": 60.0,
+        "k_max_cm": 0.05288,
+        "prod": {
+          "frame_excursion_cm": 0.1027,
+          "at": [
+            0.5,
+            0.533333
+          ],
+          "at_deg": [
+            30.0,
+            32.0
+          ],
+          "vertex": 16225,
+          "region": "shoulder"
+        },
+        "bake": {
+          "frame_excursion_cm": 0.1025,
+          "at": [
+            0.5,
+            0.533333
+          ],
+          "at_deg": [
+            30.0,
+            32.0
+          ],
+          "vertex": 48611,
+          "region": "shoulder"
+        },
+        "k": {
+          "frame_excursion_cm": 0.0038,
+          "at": [
+            0.0,
+            0.033333
+          ],
+          "at_deg": [
+            0.0,
+            2.0
+          ],
+          "vertex": 20391,
+          "region": "trunk"
+        },
+        "limit_cm": 0.5,
+        "pass_original": true,
+        "local": {
+          "worst_excess_cm": -0.3975,
+          "bake_cm": 0.1025,
+          "prod_cm": 0.1027,
+          "allowance_cm": 0.5,
+          "at": [
+            0.5,
+            0.533333
+          ],
+          "at_deg": [
+            30.0,
+            32.0
+          ],
+          "vertex": 48611,
+          "region": "shoulder"
+        },
+        "pass": true,
+        "local_failures": [],
+        "seconds": 385.3
+      }
+    },
+    "tail_root_lateral_30": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "tail_root_vertical_25": {
+      "method": "native sa6_bake_motion",
+      "source": "./dense_trunk_repair_heldout_fahi/active_motion/MO_c1-FAHI@0.625.s2of3.json",
+      "source_sha256": "5a922f62a6f94a27fadf15ca0a5717d2bb87d87ee087d3e25e3e683701eb1357",
+      "pass_native": true,
+      "result": {
+        "n_samples": 241,
+        "full_deg": 25.0,
+        "k_max_cm": 0.00031,
+        "prod": {
+          "frame_excursion_cm": 0.0985,
+          "at": [
+            0.966667,
+            1.0
+          ],
+          "at_deg": [
+            24.17,
+            25.0
+          ],
+          "vertex": 175503,
+          "region": "tail"
+        },
+        "bake": {
+          "frame_excursion_cm": 0.0985,
+          "at": [
+            0.966667,
+            1.0
+          ],
+          "at_deg": [
+            24.17,
+            25.0
+          ],
+          "vertex": 175503,
+          "region": "tail"
+        },
+        "k": {
+          "frame_excursion_cm": 0.0,
+          "at": [
+            0.966667,
+            1.0
+          ],
+          "at_deg": [
+            24.17,
+            25.0
+          ],
+          "vertex": 51241,
+          "region": "pelvis"
+        },
+        "limit_cm": 0.5,
+        "pass_original": true,
+        "local": {
+          "worst_excess_cm": -0.4015,
+          "bake_cm": 0.0985,
+          "prod_cm": 0.0985,
+          "allowance_cm": 0.5,
+          "at": [
+            0.966667,
+            1.0
+          ],
+          "at_deg": [
+            24.17,
+            25.0
+          ],
+          "vertex": 175503,
+          "region": "tail"
+        },
+        "pass": true,
+        "local_failures": [],
+        "seconds": 369.7
+      }
+    },
+    "tail_twist_30": {
+      "method": "native sa6_bake_motion",
+      "source": "./dense_trunk_repair_heldout_fahi/active_motion/MO_c1-FAHI@0.625.s0of3.json",
+      "source_sha256": "7a19174aa26d2ab3c8215ac0fff75d6be4bf4df19e449926cca032df690f1eed",
+      "pass_native": true,
+      "result": {
+        "n_samples": 242,
+        "full_deg": 30.0,
+        "k_max_cm": 0.02107,
+        "prod": {
+          "frame_excursion_cm": 0.1206,
+          "at": [
+            0.504167,
+            0.5375
+          ],
+          "at_deg": [
+            15.13,
+            16.12
+          ],
+          "vertex": 16536,
+          "region": "pelvis"
+        },
+        "bake": {
+          "frame_excursion_cm": 0.1206,
+          "at": [
+            0.504167,
+            0.5375
+          ],
+          "at_deg": [
+            15.13,
+            16.12
+          ],
+          "vertex": 16536,
+          "region": "pelvis"
+        },
+        "k": {
+          "frame_excursion_cm": 0.0008,
+          "at": [
+            0.0,
+            0.033333
+          ],
+          "at_deg": [
+            0.0,
+            1.0
+          ],
+          "vertex": 51241,
+          "region": "pelvis"
+        },
+        "limit_cm": 0.5,
+        "pass_original": true,
+        "local": {
+          "worst_excess_cm": -0.3794,
+          "bake_cm": 0.1206,
+          "prod_cm": 0.1206,
+          "allowance_cm": 0.5,
+          "at": [
+            0.504167,
+            0.5375
+          ],
+          "at_deg": [
+            15.13,
+            16.12
+          ],
+          "vertex": 16536,
+          "region": "pelvis"
+        },
+        "pass": true,
+        "local_failures": [],
+        "seconds": 358.7
+      }
+    },
+    "thumb_opposition_xneg": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "thumb_opposition_xpos": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "toe_ext30_xneg": {
+      "method": "native sa6_bake_motion",
+      "source": "./dense_trunk_repair_heldout_fahi/active_motion/MO_c1-FAHI@0.625.s1of3.json",
+      "source_sha256": "4767c23d75421ce13bbb97aa7ea2d2b61b5f5945983561022a4558e5063e943b",
+      "pass_native": true,
+      "result": {
+        "n_samples": 241,
+        "full_deg": 30.0,
+        "k_max_cm": 0.38174,
+        "prod": {
+          "frame_excursion_cm": 0.1588,
+          "at": [
+            0.966667,
+            1.0
+          ],
+          "at_deg": [
+            29.0,
+            30.0
+          ],
+          "vertex": 77157,
+          "region": "forefoot"
+        },
+        "bake": {
+          "frame_excursion_cm": 0.161,
+          "at": [
+            0.966667,
+            1.0
+          ],
+          "at_deg": [
+            29.0,
+            30.0
+          ],
+          "vertex": 77157,
+          "region": "forefoot"
+        },
+        "k": {
+          "frame_excursion_cm": 0.0133,
+          "at": [
+            0.966667,
+            1.0
+          ],
+          "at_deg": [
+            29.0,
+            30.0
+          ],
+          "vertex": 88310,
+          "region": "forefoot"
+        },
+        "limit_cm": 0.5,
+        "pass_original": true,
+        "local": {
+          "worst_excess_cm": -0.339,
+          "bake_cm": 0.161,
+          "prod_cm": 0.1588,
+          "allowance_cm": 0.5,
+          "at": [
+            0.966667,
+            1.0
+          ],
+          "at_deg": [
+            29.0,
+            30.0
+          ],
+          "vertex": 77157,
+          "region": "forefoot"
+        },
+        "pass": true,
+        "local_failures": [],
+        "seconds": 343.0
+      }
+    },
+    "toe_ext30_xpos": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "toe_flex30_xneg": {
+      "method": "native sa6_bake_motion",
+      "source": "./dense_trunk_repair_heldout_fahi/active_motion/MO_c1-FAHI@0.625.s2of3.json",
+      "source_sha256": "5a922f62a6f94a27fadf15ca0a5717d2bb87d87ee087d3e25e3e683701eb1357",
+      "pass_native": true,
+      "result": {
+        "n_samples": 241,
+        "full_deg": 30.0,
+        "k_max_cm": 0.30244,
+        "prod": {
+          "frame_excursion_cm": 0.0617,
+          "at": [
+            0.966667,
+            1.0
+          ],
+          "at_deg": [
+            29.0,
+            30.0
+          ],
+          "vertex": 138992,
+          "region": "forefoot"
+        },
+        "bake": {
+          "frame_excursion_cm": 0.0712,
+          "at": [
+            0.966667,
+            1.0
+          ],
+          "at_deg": [
+            29.0,
+            30.0
+          ],
+          "vertex": 138992,
+          "region": "forefoot"
+        },
+        "k": {
+          "frame_excursion_cm": 0.0116,
+          "at": [
+            0.966667,
+            1.0
+          ],
+          "at_deg": [
+            29.0,
+            30.0
+          ],
+          "vertex": 88310,
+          "region": "forefoot"
+        },
+        "limit_cm": 0.5,
+        "pass_original": true,
+        "local": {
+          "worst_excess_cm": -0.4288,
+          "bake_cm": 0.0712,
+          "prod_cm": 0.0617,
+          "allowance_cm": 0.5,
+          "at": [
+            0.966667,
+            1.0
+          ],
+          "at_deg": [
+            29.0,
+            30.0
+          ],
+          "vertex": 138992,
+          "region": "forefoot"
+        },
+        "pass": true,
+        "local_failures": [],
+        "seconds": 345.1
+      }
+    },
+    "toe_flex30_xpos": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./dense_trunk_repair_heldout_fahi/motion_identity.json",
+      "source_sha256": "03eb1442c25c7e602c8a92585e30e557b187273f11be60e6719baff1154a62df",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "trunk_twist_30": {
+      "method": "native sa6_bake_motion",
+      "source": "./dense_trunk_repair_heldout_fahi/motion/MO_c1-FAHI@0.625.json",
+      "source_sha256": "302902ae97212c88ffdddd6a03aef33ea07d3fd9c4cb45ea54bbb3220a084729",
+      "pass_native": true,
+      "result": {
+        "n_samples": 244,
+        "full_deg": 30.0,
+        "k_max_cm": 1.20553,
+        "prod": {
+          "frame_excursion_cm": 0.1747,
+          "at": [
+            0.716667,
+            0.75
+          ],
+          "at_deg": [
+            21.5,
+            22.5
+          ],
+          "vertex": 33077,
+          "region": "pelvis"
+        },
+        "bake": {
+          "frame_excursion_cm": 0.3862,
+          "at": [
+            0.625,
+            0.658333
+          ],
+          "at_deg": [
+            18.75,
+            19.75
+          ],
+          "vertex": 41209,
+          "region": "pelvis"
+        },
+        "k": {
+          "frame_excursion_cm": 0.3298,
+          "at": [
+            0.45,
+            0.483333
+          ],
+          "at_deg": [
+            13.5,
+            14.5
+          ],
+          "vertex": 41209,
+          "region": "pelvis"
+        },
+        "limit_cm": 0.5,
+        "pass_original": true,
+        "local": {
+          "worst_excess_cm": -0.1138,
+          "bake_cm": 0.3862,
+          "prod_cm": 0.1343,
+          "allowance_cm": 0.5,
+          "at": [
+            0.625,
+            0.658333
+          ],
+          "at_deg": [
+            18.75,
+            19.75
+          ],
+          "vertex": 41209,
+          "region": "pelvis"
+        },
+        "pass": true,
+        "local_failures": [],
+        "seconds": 277.6
+      }
+    }
+  },
+  "identity_count": 22,
+  "native_count": 12,
+  "sources": [
+    {
+      "path": "./dense_trunk_repair_heldout_fahi/motion/MO_c1-FAHI@0.625.json",
+      "sha256": "302902ae97212c88ffdddd6a03aef33ea07d3fd9c4cb45ea54bbb3220a084729"
+    },
+    {
+      "path": "./reference_repair_heldout_fahi/motion/MO_c1-FAHI@0.625.s0of3.json",
+      "sha256": "a5f1d697607ba22879ddb62253d340ee5fa4adf0401bda3eceb7fb857a2e1489"
+    },
+    {
+      "path": "./reference_repair_heldout_fahi/motion/MO_c1-FAHI@0.625.s1of3.json",
+      "sha256": "a52e72da0a6c27d27fcef5fdb2c2c1215959ca7f19bc9c840c89dfca3806567c"
+    },
+    {
+      "path": "./dense_trunk_repair_heldout_fahi/active_motion/MO_c1-FAHI@0.625.s0of3.json",
+      "sha256": "7a19174aa26d2ab3c8215ac0fff75d6be4bf4df19e449926cca032df690f1eed"
+    },
+    {
+      "path": "./dense_trunk_repair_heldout_fahi/active_motion/MO_c1-FAHI@0.625.s1of3.json",
+      "sha256": "4767c23d75421ce13bbb97aa7ea2d2b61b5f5945983561022a4558e5063e943b"
+    },
+    {
+      "path": "./dense_trunk_repair_heldout_fahi/active_motion/MO_c1-FAHI@0.625.s2of3.json",
+      "sha256": "5a922f62a6f94a27fadf15ca0a5717d2bb87d87ee087d3e25e3e683701eb1357"
+    }
+  ],
+  "limits": [
+    "This does not claim measured excursions on identity-only poses.",
+    "Sampling matches the existing native motion collector, including its coverage limits.",
+    "Geometry, tail criterion and visual playback require their own evidence."
+  ]
+}

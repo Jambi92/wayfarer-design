@@ -1,0 +1,673 @@
+{
+ "status": "RP6 RIG PILOT / NOT FROZEN",
+ "name": "SA_RP6_bake_END_MUFAHI",
+ "body": "END_MUFAHI",
+ "recipe": {
+  "base_config": "M",
+  "weights": {
+   "MUFAHI": 1.0
+  },
+  "kind": "endpoint: accepted state at unit influence",
+  "geometry": "sa6_blend dense convex body blend (bodies.json method), frozen barycentric cage embedding, RP6 joints recomputed on the body, base-config weights"
+ },
+ "body_vs_sha256": "e7c59057225f86bc3c77440a5ce364dffc9763a2df46a723fbcd72be35adb0da",
+ "body_json_sha256": "c4a9c82e3b790731debda80a81cfab409b8f2a907fc76ff32bce530ef4455eb0",
+ "initialised_from": {
+  "layers": "SA_RP6_creator_layers_v006.json",
+  "layers_sha256": "4225cd3a76789a8cd18fe4ef2201ebad34b8425cc0afd286bfa9323a5135605f",
+  "base": "SA_RP6_correctives_v004.json",
+  "rig_version": "v002",
+  "base_arrays_sha256": {
+   "M": "7fb24a2f050a3b5670d54d85ad6189dcf0e671a45ff31c1158f634ffef28a13c",
+   "F": "18717bd7e840d77ff36e4c4dcb3667ed17e6d967bb7a68353ceb66049fb11011"
+  }
+ },
+ "semantics": "baked(T) = packaged blend(T) + K(T); K = pose-driven corrective set on this exact body (0 at neutral)",
+ "converged": false,
+ "bake_fracs": [
+  1.0,
+  0.875,
+  0.75,
+  0.65,
+  0.5,
+  0.25
+ ],
+ "pk_min_width": 0.25,
+ "pk_floor_per_pose": null,
+ "motion_refit": null,
+ "pen_margin_cm": 0.0,
+ "local_clearance": {
+  "margin_cm": 0.03,
+  "near": 0.02,
+  "samples": []
+ },
+ "only_poses": [
+  "hip_flex70_xpos"
+ ],
+ "adaptive_samples": {},
+ "initialised_from_artifact": "C:/Users/Tyler/Documents/Codex/2026-11-03/referenced-chatgpt-conversation-this-is-an/work/rp6_revision/anchor_mufahi/BK_END_MUFAHI.json",
+ "rounds_entering": {
+  "0": 8,
+  "1": 6,
+  "2": 0
+ },
+ "fit_log": [
+  {
+   "round": 0,
+   "pose": "hip_flex70_xpos",
+   "frac": 1.0,
+   "flips_before": 0,
+   "flips_after_solve": 0
+  },
+  {
+   "round": 0,
+   "pose": "hip_flex70_xpos",
+   "frac": 0.875,
+   "flips_before": 1,
+   "flips_after_solve": 0
+  },
+  {
+   "round": 0,
+   "pose": "hip_flex70_xpos",
+   "frac": 0.75,
+   "flips_before": 2,
+   "flips_after_solve": 0
+  },
+  {
+   "round": 0,
+   "pose": "hip_flex70_xpos",
+   "frac": 0.65,
+   "flips_before": 1,
+   "flips_after_solve": 0
+  },
+  {
+   "round": 0,
+   "pose": "hip_flex70_xpos",
+   "frac": 0.5,
+   "flips_before": 4,
+   "flips_after_solve": 0
+  },
+  {
+   "round": 0,
+   "pose": "hip_flex70_xpos",
+   "frac": 0.25,
+   "flips_before": 0,
+   "flips_after_solve": 0
+  },
+  {
+   "round": 1,
+   "pose": "hip_flex70_xpos",
+   "frac": 1.0,
+   "flips_before": 6,
+   "flips_after_solve": 0
+  },
+  {
+   "round": 1,
+   "pose": "hip_flex70_xpos",
+   "frac": 0.875,
+   "flips_before": 0,
+   "flips_after_solve": 0
+  },
+  {
+   "round": 1,
+   "pose": "hip_flex70_xpos",
+   "frac": 0.75,
+   "flips_before": 0,
+   "flips_after_solve": 0
+  },
+  {
+   "round": 1,
+   "pose": "hip_flex70_xpos",
+   "frac": 0.65,
+   "flips_before": 0,
+   "flips_after_solve": 0
+  },
+  {
+   "round": 1,
+   "pose": "hip_flex70_xpos",
+   "frac": 0.5,
+   "flips_before": 0,
+   "flips_after_solve": 0
+  },
+  {
+   "round": 1,
+   "pose": "hip_flex70_xpos",
+   "frac": 0.25,
+   "flips_before": 0,
+   "flips_after_solve": 0
+  },
+  {
+   "round": 2,
+   "pose": "hip_flex70_xpos",
+   "frac": 1.0,
+   "flips_before": 0,
+   "flips_after_solve": 0
+  },
+  {
+   "round": 2,
+   "pose": "hip_flex70_xpos",
+   "frac": 0.875,
+   "flips_before": 0,
+   "flips_after_solve": 0
+  },
+  {
+   "round": 2,
+   "pose": "hip_flex70_xpos",
+   "frac": 0.75,
+   "flips_before": 0,
+   "flips_after_solve": 0
+  },
+  {
+   "round": 2,
+   "pose": "hip_flex70_xpos",
+   "frac": 0.65,
+   "flips_before": 0,
+   "flips_after_solve": 0
+  },
+  {
+   "round": 2,
+   "pose": "hip_flex70_xpos",
+   "frac": 0.5,
+   "flips_before": 0,
+   "flips_after_solve": 0
+  },
+  {
+   "round": 2,
+   "pose": "hip_flex70_xpos",
+   "frac": 0.25,
+   "flips_before": 0,
+   "flips_after_solve": 0
+  }
+ ],
+ "timing": {
+  "setup_s": 91.2,
+  "fit_s": 396.5,
+  "peak_mb": 1513.4,
+  "host": "TylersPC",
+  "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpus_used": 1,
+  "threads": "1",
+  "write_s": 0.11
+ },
+ "families": [
+  {
+   "id": "CF000",
+   "bone": "forearm_l",
+   "axis_parent_frame": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "pivot_rest_cm": [
+    30.5649,
+    -1.62009,
+    119.85558
+   ],
+   "samples_deg": [
+    110.25040000000001
+   ],
+   "keys": [
+    {
+     "name": "CF000_forearm_l_+110.3",
+     "sample_deg": 110.25040000000001,
+     "n_vertices": 167,
+     "max_delta_cm": 0.1334914039684199,
+     "mean_delta_cm": 0.046256545408410205
+    }
+   ]
+  },
+  {
+   "id": "CF001",
+   "bone": "spine_01",
+   "axis_parent_frame": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "pivot_rest_cm": [
+    -1.16628,
+    1.41224,
+    105.63344
+   ],
+   "samples_deg": [
+    11.25,
+    18.75,
+    24.75
+   ],
+   "keys": [
+    {
+     "name": "CF001_spine_01_+11.2",
+     "sample_deg": 11.25,
+     "n_vertices": 8281,
+     "max_delta_cm": 0.1862695612736506,
+     "mean_delta_cm": 0.010945792565174747
+    },
+    {
+     "name": "CF001_spine_01_+18.8",
+     "sample_deg": 18.75,
+     "n_vertices": 8281,
+     "max_delta_cm": 0.30990330531800603,
+     "mean_delta_cm": 0.012572847755358265
+    },
+    {
+     "name": "CF001_spine_01_+24.8",
+     "sample_deg": 24.75,
+     "n_vertices": 8281,
+     "max_delta_cm": 0.40907237048544753,
+     "mean_delta_cm": 0.01352344150953643
+    }
+   ]
+  },
+  {
+   "id": "CF002",
+   "bone": "spine_01",
+   "axis_parent_frame": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "pivot_rest_cm": [
+    -1.16628,
+    1.41224,
+    105.63344
+   ],
+   "samples_deg": [
+    -16.25
+   ],
+   "keys": [
+    {
+     "name": "CF002_spine_01_-16.2",
+     "sample_deg": -16.25,
+     "n_vertices": 144,
+     "max_delta_cm": 0.31377903970804305,
+     "mean_delta_cm": 0.05113968239510609
+    }
+   ]
+  },
+  {
+   "id": "CF003",
+   "bone": "thigh_l",
+   "axis_parent_frame": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "pivot_rest_cm": [
+    13.22615,
+    -2.63869,
+    87.41545
+   ],
+   "samples_deg": [
+    17.5,
+    35.0,
+    45.5,
+    52.5,
+    61.25
+   ],
+   "keys": [
+    {
+     "name": "CF003_thigh_l_+17.5",
+     "sample_deg": 17.5,
+     "n_vertices": 3886,
+     "max_delta_cm": 0.5355853439913415,
+     "mean_delta_cm": 0.025536021018922127
+    },
+    {
+     "name": "CF003_thigh_l_+35.0",
+     "sample_deg": 35.0,
+     "n_vertices": 3969,
+     "max_delta_cm": 0.7116820519411935,
+     "mean_delta_cm": 0.023652020059560033
+    },
+    {
+     "name": "CF003_thigh_l_+45.5",
+     "sample_deg": 45.5,
+     "n_vertices": 3969,
+     "max_delta_cm": 0.9351321356601126,
+     "mean_delta_cm": 0.015270938295161048
+    },
+    {
+     "name": "CF003_thigh_l_+52.5",
+     "sample_deg": 52.5,
+     "n_vertices": 3809,
+     "max_delta_cm": 1.1071248312148068,
+     "mean_delta_cm": 0.03155057064559496
+    },
+    {
+     "name": "CF003_thigh_l_+61.2",
+     "sample_deg": 61.25,
+     "n_vertices": 3721,
+     "max_delta_cm": 0.6610939426180631,
+     "mean_delta_cm": 0.009555320372010115
+    }
+   ]
+  },
+  {
+   "id": "CF004",
+   "bone": "thigh_r",
+   "axis_parent_frame": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "pivot_rest_cm": [
+    -12.71931,
+    6.99338,
+    85.89418
+   ],
+   "samples_deg": [
+    17.5,
+    35.0,
+    52.5,
+    70.0
+   ],
+   "keys": [
+    {
+     "name": "CF004_thigh_r_+17.5",
+     "sample_deg": 17.5,
+     "n_vertices": 4123,
+     "max_delta_cm": 0.9791367549849301,
+     "mean_delta_cm": 0.1113830683634116
+    },
+    {
+     "name": "CF004_thigh_r_+35.0",
+     "sample_deg": 35.0,
+     "n_vertices": 4123,
+     "max_delta_cm": 2.079428401923899,
+     "mean_delta_cm": 0.22036866162838814
+    },
+    {
+     "name": "CF004_thigh_r_+52.5",
+     "sample_deg": 52.5,
+     "n_vertices": 4123,
+     "max_delta_cm": 2.7637959170899085,
+     "mean_delta_cm": 0.3130496309854525
+    },
+    {
+     "name": "CF004_thigh_r_+70.0",
+     "sample_deg": 70.0,
+     "n_vertices": 4118,
+     "max_delta_cm": 3.720765994164864,
+     "mean_delta_cm": 0.4113345976773475
+    }
+   ]
+  },
+  {
+   "id": "CF005",
+   "bone": "upperarm_l",
+   "axis_parent_frame": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "pivot_rest_cm": [
+    18.80719,
+    -7.50384,
+    153.79695
+   ],
+   "samples_deg": [
+    -65.82424307423548,
+    -49.22983257971629
+   ],
+   "keys": [
+    {
+     "name": "CF005_upperarm_l_-65.8",
+     "sample_deg": -65.82424307423548,
+     "n_vertices": 207,
+     "max_delta_cm": 0.28383541272259516,
+     "mean_delta_cm": 0.04700040961615337
+    },
+    {
+     "name": "CF005_upperarm_l_-49.2",
+     "sample_deg": -49.22983257971629,
+     "n_vertices": 207,
+     "max_delta_cm": 0.45804070121877033,
+     "mean_delta_cm": 0.06980137992716719
+    }
+   ]
+  }
+ ],
+ "pose_keys": [
+  {
+   "name": "PK000_elbow_130_xpos@0.8481",
+   "pose": "elbow_130_xpos@0.8481",
+   "drivers": [
+    {
+     "bone": "forearm_l",
+     "axis_parent_frame": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "sample_deg": 110.25040000000001,
+     "width_deg": 32.49923358094565
+    }
+   ],
+   "n_vertices": 160,
+   "max_delta_cm": 0.11211453420366464
+  },
+  {
+   "name": "PK001_elbow_130_xpos@1.0000",
+   "pose": "elbow_130_xpos@1.0000",
+   "drivers": [
+    {
+     "bone": "forearm_l",
+     "axis_parent_frame": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "sample_deg": 130.0,
+     "width_deg": 32.5
+    }
+   ],
+   "n_vertices": 963,
+   "max_delta_cm": 0.37144747588185356
+  },
+  {
+   "name": "PK002_elbow_90_xpos@1.0000",
+   "pose": "elbow_90_xpos@1.0000",
+   "drivers": [
+    {
+     "bone": "forearm_l",
+     "axis_parent_frame": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "sample_deg": 90.0,
+     "width_deg": 22.5
+    }
+   ],
+   "n_vertices": 629,
+   "max_delta_cm": 0.2271952380484657
+  },
+  {
+   "name": "PK003_hip_flex70_xneg@0.5000",
+   "pose": "hip_flex70_xneg@0.5000",
+   "drivers": [
+    {
+     "bone": "thigh_r",
+     "axis_parent_frame": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "sample_deg": 28.0,
+     "width_deg": 14.0
+    }
+   ],
+   "n_vertices": 3836,
+   "max_delta_cm": 0.7606737273166837
+  },
+  {
+   "name": "PK004_hip_flex70_xneg@0.7500",
+   "pose": "hip_flex70_xneg@0.7500",
+   "drivers": [
+    {
+     "bone": "thigh_r",
+     "axis_parent_frame": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "sample_deg": 54.25,
+     "width_deg": 18.083333333333332
+    }
+   ],
+   "n_vertices": 221,
+   "max_delta_cm": 0.24253167444269821
+  },
+  {
+   "name": "PK005_hip_flex70_xpos@0.7500",
+   "pose": "hip_flex70_xpos@0.7500",
+   "drivers": [
+    {
+     "bone": "thigh_l",
+     "axis_parent_frame": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "sample_deg": 52.5,
+     "width_deg": 17.5
+    }
+   ],
+   "n_vertices": 4202,
+   "max_delta_cm": 3.6821226447808786
+  },
+  {
+   "name": "PK006_hip_flex70_xpos@1.0000",
+   "pose": "hip_flex70_xpos@1.0000",
+   "drivers": [
+    {
+     "bone": "thigh_l",
+     "axis_parent_frame": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "sample_deg": 70.0,
+     "width_deg": 17.5
+    }
+   ],
+   "n_vertices": 3989,
+   "max_delta_cm": 4.1002426964480305
+  },
+  {
+   "name": "PK007_local_constrained_hip_flex70_xpos@0.8000",
+   "pose": "local_constrained_hip_flex70_xpos@0.8000",
+   "drivers": [
+    {
+     "bone": "thigh_l",
+     "axis_parent_frame": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "sample_deg": 56.0,
+     "width_deg": 17.5
+    }
+   ],
+   "n_vertices": 4,
+   "max_delta_cm": 0.0012542286352376618
+  },
+  {
+   "name": "PK008_lower_axial_flex_25@0.7500",
+   "pose": "lower_axial_flex_25@0.7500",
+   "drivers": [
+    {
+     "bone": "spine_01",
+     "axis_parent_frame": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "sample_deg": -18.75,
+     "width_deg": 6.25
+    }
+   ],
+   "n_vertices": 8281,
+   "max_delta_cm": 0.549666885041324
+  },
+  {
+   "name": "PK009_shoulder_abd90_xpos@0.7500",
+   "pose": "shoulder_abd90_xpos@0.7500",
+   "drivers": [
+    {
+     "bone": "upperarm_l",
+     "axis_parent_frame": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "sample_deg": -55.26249650340718,
+     "width_deg": 15.078907968794553
+    }
+   ],
+   "n_vertices": 152,
+   "max_delta_cm": 0.09680123286586301
+  }
+ ],
+ "diagnostic_only": true,
+ "constrained_key_experiment": {
+  "name": "END_MUFAHI",
+  "source": "repair_anchor_mufahi/BK_END_MUFAHI.json",
+  "pose": "hip_flex70_xpos",
+  "fraction": 0.8,
+  "mode": "fold",
+  "width_fraction": 0.25,
+  "support": [
+   125,
+   16524,
+   16526,
+   51223
+  ],
+  "fractions": [
+   0.55,
+   0.5625,
+   0.575,
+   0.5875,
+   0.6,
+   0.6125,
+   0.625,
+   0.6375,
+   0.65,
+   0.6625,
+   0.675,
+   0.6875,
+   0.7,
+   0.7125,
+   0.725,
+   0.7375,
+   0.75,
+   0.7625,
+   0.775,
+   0.7875,
+   0.8,
+   0.8125,
+   0.825,
+   0.8375,
+   0.85,
+   0.8625,
+   0.875,
+   0.8875,
+   0.9,
+   0.9125,
+   0.925,
+   0.9375,
+   0.95,
+   0.9625,
+   0.975,
+   0.9875,
+   1.0
+  ],
+  "optimizer_success": true,
+  "message": "Optimization terminated successfully",
+  "iterations": 5,
+  "min_constraint": -5.692070079166278e-13,
+  "max_delta_cm": 0.0012542286352376618,
+  "seconds": 58.363964000251144
+ }
+}

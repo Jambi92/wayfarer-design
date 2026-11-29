@@ -1,0 +1,275 @@
+{
+ "status": "RP6 RIG PILOT / NOT FROZEN",
+ "name": "END_FAHI",
+ "artifact": "BK_END_FAHI.json",
+ "gate": {
+  "measure": "frame excursion: max_f max_{f<g<=f+1/30} max_v |rel(g)-rel(f)|, rel = corrected - plain LBS (posed), cm",
+  "frame": "1/30 of the full angle",
+  "grid": "1/240 of the full angle + every driver transition",
+  "pass_rule": "per frame pair and vertex: bake <= max(0.50 cm, prod + 0.05 cm); pass_original: max bake <= max(0.50, max prod)"
+ },
+ "poses": {
+  "elbow_130_xpos": {
+   "n_samples": 253,
+   "full_deg": 130.0,
+   "k_max_cm": 0.0,
+   "prod": {
+    "frame_excursion_cm": 0.2581,
+    "at": [
+     0.95,
+     0.983333
+    ],
+    "at_deg": [
+     123.5,
+     127.83
+    ],
+    "vertex": 36402,
+    "region": "upper_arm"
+   },
+   "bake": {
+    "frame_excursion_cm": 0.2581,
+    "at": [
+     0.95,
+     0.983333
+    ],
+    "at_deg": [
+     123.5,
+     127.83
+    ],
+    "vertex": 36402,
+    "region": "upper_arm"
+   },
+   "k": {
+    "frame_excursion_cm": 0.0,
+    "at": [
+     0.0,
+     0.0
+    ],
+    "at_deg": [
+     0.0,
+     0.0
+    ],
+    "vertex": 0,
+    "region": "trunk"
+   },
+   "limit_cm": 0.5,
+   "pass_original": true,
+   "local": {
+    "worst_excess_cm": -0.2419,
+    "bake_cm": 0.2581,
+    "prod_cm": 0.2581,
+    "allowance_cm": 0.5,
+    "at": [
+     0.95,
+     0.983333
+    ],
+    "at_deg": [
+     123.5,
+     127.83
+    ],
+    "vertex": 36402,
+    "region": "upper_arm"
+   },
+   "pass": true,
+   "local_failures": [],
+   "seconds": 268.6
+  },
+  "hip_flex70_xpos": {
+   "n_samples": 241,
+   "full_deg": 70.0,
+   "k_max_cm": 2.55904,
+   "prod": {
+    "frame_excursion_cm": 0.6183,
+    "at": [
+     0.966667,
+     1.0
+    ],
+    "at_deg": [
+     67.67,
+     70.0
+    ],
+    "vertex": 41489,
+    "region": "hip"
+   },
+   "bake": {
+    "frame_excursion_cm": 0.6374,
+    "at": [
+     0.966667,
+     1.0
+    ],
+    "at_deg": [
+     67.67,
+     70.0
+    ],
+    "vertex": 4665,
+    "region": "hip"
+   },
+   "k": {
+    "frame_excursion_cm": 0.3398,
+    "at": [
+     0.5,
+     0.533333
+    ],
+    "at_deg": [
+     35.0,
+     37.33
+    ],
+    "vertex": 62292,
+    "region": "pelvis"
+   },
+   "limit_cm": 0.6183,
+   "pass_original": false,
+   "local": {
+    "worst_excess_cm": -0.0005,
+    "bake_cm": 0.5738,
+    "prod_cm": 0.5243,
+    "allowance_cm": 0.5743,
+    "at": [
+     0.966667,
+     1.0
+    ],
+    "at_deg": [
+     67.67,
+     70.0
+    ],
+    "vertex": 8658,
+    "region": "hip"
+   },
+   "pass": true,
+   "local_failures": [],
+   "seconds": 294.2
+  },
+  "shoulder_abd45_xpos": {
+   "n_samples": 241,
+   "full_deg": 45.0,
+   "k_max_cm": 0.0,
+   "prod": {
+    "frame_excursion_cm": 0.1764,
+    "at": [
+     0.5625,
+     0.595833
+    ],
+    "at_deg": [
+     25.31,
+     26.81
+    ],
+    "vertex": 53629,
+    "region": "shoulder"
+   },
+   "bake": {
+    "frame_excursion_cm": 0.1764,
+    "at": [
+     0.5625,
+     0.595833
+    ],
+    "at_deg": [
+     25.31,
+     26.81
+    ],
+    "vertex": 53629,
+    "region": "shoulder"
+   },
+   "k": {
+    "frame_excursion_cm": 0.0,
+    "at": [
+     0.0,
+     0.0
+    ],
+    "at_deg": [
+     0.0,
+     0.0
+    ],
+    "vertex": 0,
+    "region": "trunk"
+   },
+   "limit_cm": 0.5,
+   "pass_original": true,
+   "local": {
+    "worst_excess_cm": -0.3236,
+    "bake_cm": 0.1764,
+    "prod_cm": 0.1764,
+    "allowance_cm": 0.5,
+    "at": [
+     0.5625,
+     0.595833
+    ],
+    "at_deg": [
+     25.31,
+     26.81
+    ],
+    "vertex": 53629,
+    "region": "shoulder"
+   },
+   "pass": true,
+   "local_failures": [],
+   "seconds": 260.7
+  },
+  "thumb_opposition_xneg": {
+   "n_samples": 241,
+   "full_deg": 50.0,
+   "k_max_cm": 0.0,
+   "prod": {
+    "frame_excursion_cm": 0.0168,
+    "at": [
+     0.966667,
+     1.0
+    ],
+    "at_deg": [
+     48.33,
+     50.0
+    ],
+    "vertex": 125836,
+    "region": "thumb"
+   },
+   "bake": {
+    "frame_excursion_cm": 0.0168,
+    "at": [
+     0.966667,
+     1.0
+    ],
+    "at_deg": [
+     48.33,
+     50.0
+    ],
+    "vertex": 125836,
+    "region": "thumb"
+   },
+   "k": {
+    "frame_excursion_cm": 0.0,
+    "at": [
+     0.0,
+     0.0
+    ],
+    "at_deg": [
+     0.0,
+     0.0
+    ],
+    "vertex": 0,
+    "region": "trunk"
+   },
+   "limit_cm": 0.5,
+   "pass_original": true,
+   "local": {
+    "worst_excess_cm": -0.4832,
+    "bake_cm": 0.0168,
+    "prod_cm": 0.0168,
+    "allowance_cm": 0.5,
+    "at": [
+     0.966667,
+     1.0
+    ],
+    "at_deg": [
+     48.33,
+     50.0
+    ],
+    "vertex": 125836,
+    "region": "thumb"
+   },
+   "pass": true,
+   "local_failures": [],
+   "seconds": 221.5
+  }
+ },
+ "seconds": 1235.8,
+ "peak_mb": 3586.3
+}

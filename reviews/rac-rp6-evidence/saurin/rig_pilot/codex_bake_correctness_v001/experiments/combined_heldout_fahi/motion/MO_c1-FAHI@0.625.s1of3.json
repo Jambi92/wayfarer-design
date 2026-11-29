@@ -1,0 +1,273 @@
+{
+ "status": "RP6 RIG PILOT / NOT FROZEN",
+ "name": "c1-FAHI@0.625",
+ "artifact": "BK_c1-FAHI@0.625.json",
+ "gate": {
+  "measure": "frame excursion: max_f max_{f<g<=f+1/30} max_v |rel(g)-rel(f)|, rel = corrected - plain LBS (posed), cm",
+  "frame": "1/30 of the full angle",
+  "grid": "1/240 of the full angle + every driver transition",
+  "pass_rule": "per frame pair and vertex: bake <= max(0.50 cm, prod + 0.05 cm); pass_original: max bake <= max(0.50, max prod)"
+ },
+ "poses": {
+  "hip_flex70_xpos": {
+   "n_samples": 257,
+   "full_deg": 70.0,
+   "k_max_cm": 1.48335,
+   "prod": {
+    "frame_excursion_cm": 0.4918,
+    "at": [
+     0.966667,
+     1.0
+    ],
+    "at_deg": [
+     67.67,
+     70.0
+    ],
+    "vertex": 41489,
+    "region": "hip"
+   },
+   "bake": {
+    "frame_excursion_cm": 0.7194,
+    "at": [
+     0.825,
+     0.858333
+    ],
+    "at_deg": [
+     57.75,
+     60.08
+    ],
+    "vertex": 13135,
+    "region": "pelvis"
+   },
+   "k": {
+    "frame_excursion_cm": 0.53,
+    "at": [
+     0.825,
+     0.858333
+    ],
+    "at_deg": [
+     57.75,
+     60.08
+    ],
+    "vertex": 33143,
+    "region": "pelvis"
+   },
+   "limit_cm": 0.5,
+   "pass_original": false,
+   "local": {
+    "worst_excess_cm": 0.2194,
+    "bake_cm": 0.7194,
+    "prod_cm": 0.2542,
+    "allowance_cm": 0.5,
+    "at": [
+     0.825,
+     0.858333
+    ],
+    "at_deg": [
+     57.75,
+     60.08
+    ],
+    "vertex": 13135,
+    "region": "pelvis"
+   },
+   "pass": false,
+   "local_failures": [
+    {
+     "vertex": 139,
+     "worst_excess_cm": 0.17353755235671997
+    },
+    {
+     "vertex": 1291,
+     "worst_excess_cm": 0.07159531116485596
+    },
+    {
+     "vertex": 4550,
+     "worst_excess_cm": 0.11143040657043457
+    },
+    {
+     "vertex": 4551,
+     "worst_excess_cm": 0.18467235565185547
+    },
+    {
+     "vertex": 4552,
+     "worst_excess_cm": 0.017040371894836426
+    },
+    {
+     "vertex": 4553,
+     "worst_excess_cm": 0.06988996267318726
+    },
+    {
+     "vertex": 8579,
+     "worst_excess_cm": 0.05936306715011597
+    },
+    {
+     "vertex": 8585,
+     "worst_excess_cm": 0.11694544553756714
+    },
+    {
+     "vertex": 13135,
+     "worst_excess_cm": 0.2193775773048401
+    },
+    {
+     "vertex": 14127,
+     "worst_excess_cm": 0.09669327735900879
+    },
+    {
+     "vertex": 14139,
+     "worst_excess_cm": 0.020416259765625
+    },
+    {
+     "vertex": 15132,
+     "worst_excess_cm": 0.0930519700050354
+    },
+    {
+     "vertex": 16578,
+     "worst_excess_cm": 0.16450750827789307
+    },
+    {
+     "vertex": 16579,
+     "worst_excess_cm": 0.1970265507698059
+    },
+    {
+     "vertex": 16580,
+     "worst_excess_cm": 0.09697586297988892
+    },
+    {
+     "vertex": 16581,
+     "worst_excess_cm": 0.1251935362815857
+    },
+    {
+     "vertex": 21122,
+     "worst_excess_cm": 0.019187450408935547
+    },
+    {
+     "vertex": 21208,
+     "worst_excess_cm": 0.16277581453323364
+    },
+    {
+     "vertex": 21209,
+     "worst_excess_cm": 0.0867924690246582
+    },
+    {
+     "vertex": 21210,
+     "worst_excess_cm": 0.025870084762573242
+    },
+    {
+     "vertex": 21221,
+     "worst_excess_cm": 0.011790454387664795
+    },
+    {
+     "vertex": 33141,
+     "worst_excess_cm": 0.10290277004241943
+    },
+    {
+     "vertex": 33142,
+     "worst_excess_cm": 0.11445552110671997
+    },
+    {
+     "vertex": 33143,
+     "worst_excess_cm": 0.2140757441520691
+    },
+    {
+     "vertex": 33144,
+     "worst_excess_cm": 0.1691911816596985
+    },
+    {
+     "vertex": 33146,
+     "worst_excess_cm": 0.06589818000793457
+    },
+    {
+     "vertex": 33148,
+     "worst_excess_cm": 0.1508103609085083
+    },
+    {
+     "vertex": 41174,
+     "worst_excess_cm": 0.01211923360824585
+    },
+    {
+     "vertex": 41176,
+     "worst_excess_cm": 0.015145719051361084
+    },
+    {
+     "vertex": 41257,
+     "worst_excess_cm": 0.11136066913604736
+    },
+    {
+     "vertex": 41258,
+     "worst_excess_cm": 0.029070734977722168
+    },
+    {
+     "vertex": 41260,
+     "worst_excess_cm": 0.07436907291412354
+    },
+    {
+     "vertex": 41266,
+     "worst_excess_cm": 0.02116018533706665
+    },
+    {
+     "vertex": 41269,
+     "worst_excess_cm": 0.1723651885986328
+    },
+    {
+     "vertex": 41270,
+     "worst_excess_cm": 0.03457361459732056
+    },
+    {
+     "vertex": 48236,
+     "worst_excess_cm": 0.03796654939651489
+    },
+    {
+     "vertex": 49239,
+     "worst_excess_cm": 0.2013782262802124
+    },
+    {
+     "vertex": 50231,
+     "worst_excess_cm": 0.13895463943481445
+    },
+    {
+     "vertex": 51236,
+     "worst_excess_cm": 0.13444900512695312
+    },
+    {
+     "vertex": 53255,
+     "worst_excess_cm": 0.09044736623764038
+    },
+    {
+     "vertex": 54247,
+     "worst_excess_cm": 0.16500717401504517
+    },
+    {
+     "vertex": 55252,
+     "worst_excess_cm": 0.027220189571380615
+    },
+    {
+     "vertex": 57271,
+     "worst_excess_cm": 0.0248030424118042
+    },
+    {
+     "vertex": 58263,
+     "worst_excess_cm": 0.03244912624359131
+    },
+    {
+     "vertex": 61287,
+     "worst_excess_cm": 0.12459790706634521
+    },
+    {
+     "vertex": 62279,
+     "worst_excess_cm": 0.01783066987991333
+    },
+    {
+     "vertex": 62291,
+     "worst_excess_cm": 0.007546722888946533
+    },
+    {
+     "vertex": 63283,
+     "worst_excess_cm": 0.0301247239112854
+    }
+   ],
+   "seconds": 121.9
+  }
+ },
+ "seconds": 178.3,
+ "peak_mb": 2039.9
+}

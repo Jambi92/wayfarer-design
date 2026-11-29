@@ -1,0 +1,28 @@
+{
+  "scope": "Unchanged-pose certificate, not a new direct geometry run",
+  "previous": "./reference_repair_heldout_fahi/BK_c1-FAHI@0.625.json",
+  "previous_sha256": "36bf387b1da4933b5b17fcc192b8921d9b2dc4a0481e1c37e5f9097d88b7b37e",
+  "candidate": "./dense_trunk_repair_heldout_fahi/BK_c1-FAHI@0.625.json",
+  "candidate_sha256": "657909f1cf7ca42e6c67baee9435d3bd92d94cdc87b8e53a094e6d7d3ad618e4",
+  "common_coefficients_and_order_identical": true,
+  "extra_keys": 1,
+  "records": [
+    {
+      "pose": "hip_flex70_xpos",
+      "dense_samples": 413,
+      "tested_fractions": 574,
+      "new_key_activation_exactly_zero": true,
+      "dense_result": "reference_repair_heldout_fahi\\dense\\hip_flex70_xpos\\dense_merged.json",
+      "dense_result_sha256": "b450b76816d35989f4228dae05d3f7857da8663ddb83e2c6072273207d6d35a1"
+    },
+    {
+      "pose": "hip_flex70_xneg",
+      "dense_samples": 416,
+      "tested_fractions": 577,
+      "new_key_activation_exactly_zero": true,
+      "dense_result": "reference_repair_heldout_fahi\\dense\\hip_flex70_xneg\\dense_merged.json",
+      "dense_result_sha256": "04fe1c1fb065856a9d272158aa68488cb30a41db5e78baa9226fad32c228834e"
+    }
+  ],
+  "conclusion": "The added trunk key is exactly inactive on every previously tested hip fraction. Common coefficients and order are identical, so the existing hip geometry and motion results remain applicable."
+}

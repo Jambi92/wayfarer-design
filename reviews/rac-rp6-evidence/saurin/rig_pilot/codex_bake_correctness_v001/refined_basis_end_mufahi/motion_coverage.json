@@ -1,0 +1,838 @@
+{
+  "scope": "34-pose local motion coverage; direct evaluations and identity proofs are distinguished",
+  "name": "END_MUFAHI",
+  "artifact": "./refined_basis_end_mufahi/BK_END_MUFAHI.json",
+  "artifact_sha256": "f869cd96697b7105bccaf8cd02f50de528b145b821527813a046ca6dd8143997",
+  "artifact_npz_sha256": "560b67a5f22b7afe52ebbc2b50f2f6c966b6bfcbc770a230aeffbaa6f6c54bb4",
+  "coverage_complete": true,
+  "clean": true,
+  "poses": {
+    "ankle_dorsi20_xneg": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "ankle_dorsi20_xpos": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "elbow_130_xneg": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 254,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "elbow_130_xpos": {
+      "method": "native sa6_bake_motion",
+      "source": "./refined_basis_end_mufahi/active_motion/MO_END_MUFAHI.s0of3.json",
+      "source_sha256": "61d9a536d5854d97fc0827fdf356c06196bf5d5e3960b2c832ee337956c59603",
+      "pass_native": true,
+      "result": {
+        "n_samples": 257,
+        "full_deg": 130.0,
+        "k_max_cm": 0.36052,
+        "prod": {
+          "frame_excursion_cm": 0.3386,
+          "at": [
+            0.7,
+            0.733333
+          ],
+          "at_deg": [
+            91.0,
+            95.33
+          ],
+          "vertex": 36401,
+          "region": "elbow"
+        },
+        "bake": {
+          "frame_excursion_cm": 0.3444,
+          "at": [
+            0.925,
+            0.958333
+          ],
+          "at_deg": [
+            120.25,
+            124.58
+          ],
+          "vertex": 54668,
+          "region": "upper_arm"
+        },
+        "k": {
+          "frame_excursion_cm": 0.047,
+          "at": [
+            0.75,
+            0.783333
+          ],
+          "at_deg": [
+            97.5,
+            101.83
+          ],
+          "vertex": 554,
+          "region": "elbow"
+        },
+        "limit_cm": 0.5,
+        "pass_original": true,
+        "local": {
+          "worst_excess_cm": -0.1556,
+          "bake_cm": 0.3444,
+          "prod_cm": 0.3368,
+          "allowance_cm": 0.5,
+          "at": [
+            0.925,
+            0.958333
+          ],
+          "at_deg": [
+            120.25,
+            124.58
+          ],
+          "vertex": 54668,
+          "region": "upper_arm"
+        },
+        "pass": true,
+        "local_failures": [],
+        "seconds": 269.0
+      }
+    },
+    "elbow_90_xneg": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 248,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "elbow_90_xpos": {
+      "method": "native sa6_bake_motion",
+      "source": "./refined_basis_end_mufahi/active_motion/MO_END_MUFAHI.s1of3.json",
+      "source_sha256": "8ec8bd0ea16885d73e679220f3aee054c71161f71f060f77115922161450177e",
+      "pass_native": true,
+      "result": {
+        "n_samples": 249,
+        "full_deg": 90.0,
+        "k_max_cm": 0.18667,
+        "prod": {
+          "frame_excursion_cm": 0.0829,
+          "at": [
+            0.966667,
+            1.0
+          ],
+          "at_deg": [
+            87.0,
+            90.0
+          ],
+          "vertex": 36647,
+          "region": "forearm"
+        },
+        "bake": {
+          "frame_excursion_cm": 0.0924,
+          "at": [
+            0.966667,
+            1.0
+          ],
+          "at_deg": [
+            87.0,
+            90.0
+          ],
+          "vertex": 36647,
+          "region": "forearm"
+        },
+        "k": {
+          "frame_excursion_cm": 0.0283,
+          "at": [
+            0.75,
+            0.783333
+          ],
+          "at_deg": [
+            67.5,
+            70.5
+          ],
+          "vertex": 13568,
+          "region": "elbow"
+        },
+        "limit_cm": 0.5,
+        "pass_original": true,
+        "local": {
+          "worst_excess_cm": -0.4076,
+          "bake_cm": 0.0924,
+          "prod_cm": 0.0829,
+          "allowance_cm": 0.5,
+          "at": [
+            0.966667,
+            1.0
+          ],
+          "at_deg": [
+            87.0,
+            90.0
+          ],
+          "vertex": 36647,
+          "region": "forearm"
+        },
+        "pass": true,
+        "local_failures": [],
+        "seconds": 260.7
+      }
+    },
+    "fist_xneg": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 242,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "fist_xpos": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 242,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "grasp_xneg": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "grasp_xpos": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "hip_flex70_xneg": {
+      "method": "native sa6_bake_motion",
+      "source": "./refined_basis_end_mufahi/active_motion/MO_END_MUFAHI.s2of3.json",
+      "source_sha256": "fd301bfa6de4fdcf7622691f02ed7ab8aa6bf3b8649fa82e2e570be643e092c1",
+      "pass_native": true,
+      "result": {
+        "n_samples": 241,
+        "full_deg": 70.0,
+        "k_max_cm": 3.1256,
+        "prod": {
+          "frame_excursion_cm": 0.3463,
+          "at": [
+            0.5,
+            0.533333
+          ],
+          "at_deg": [
+            35.0,
+            37.33
+          ],
+          "vertex": 33092,
+          "region": "pelvis"
+        },
+        "bake": {
+          "frame_excursion_cm": 0.3907,
+          "at": [
+            0.4,
+            0.433333
+          ],
+          "at_deg": [
+            28.0,
+            30.33
+          ],
+          "vertex": 21414,
+          "region": "hip"
+        },
+        "k": {
+          "frame_excursion_cm": 0.2917,
+          "at": [
+            0.775,
+            0.808333
+          ],
+          "at_deg": [
+            54.25,
+            56.58
+          ],
+          "vertex": 33182,
+          "region": "pelvis"
+        },
+        "limit_cm": 0.5,
+        "pass_original": true,
+        "local": {
+          "worst_excess_cm": -0.1093,
+          "bake_cm": 0.3907,
+          "prod_cm": 0.2457,
+          "allowance_cm": 0.5,
+          "at": [
+            0.4,
+            0.433333
+          ],
+          "at_deg": [
+            28.0,
+            30.33
+          ],
+          "vertex": 21414,
+          "region": "hip"
+        },
+        "pass": true,
+        "local_failures": [],
+        "seconds": 248.6
+      }
+    },
+    "hip_flex70_xpos": {
+      "method": "native sa6_bake_motion",
+      "source": "./refined_basis_end_mufahi/motion/MO_END_MUFAHI.json",
+      "source_sha256": "10d8018ffbc74087af741544626096edfddb3df4868b0d4a70ca14369d51026f",
+      "pass_native": true,
+      "result": {
+        "n_samples": 241,
+        "full_deg": 70.0,
+        "k_max_cm": 1.90306,
+        "prod": {
+          "frame_excursion_cm": 0.4809,
+          "at": [
+            0.75,
+            0.783333
+          ],
+          "at_deg": [
+            52.5,
+            54.83
+          ],
+          "vertex": 60283,
+          "region": "pelvis"
+        },
+        "bake": {
+          "frame_excursion_cm": 0.4589,
+          "at": [
+            0.75,
+            0.783333
+          ],
+          "at_deg": [
+            52.5,
+            54.83
+          ],
+          "vertex": 60283,
+          "region": "pelvis"
+        },
+        "k": {
+          "frame_excursion_cm": 0.255,
+          "at": [
+            0.75,
+            0.783333
+          ],
+          "at_deg": [
+            52.5,
+            54.83
+          ],
+          "vertex": 28598,
+          "region": "hip"
+        },
+        "limit_cm": 0.5,
+        "pass_original": true,
+        "local": {
+          "worst_excess_cm": -0.0631,
+          "bake_cm": 0.4417,
+          "prod_cm": 0.4548,
+          "allowance_cm": 0.5048,
+          "at": [
+            0.966667,
+            1.0
+          ],
+          "at_deg": [
+            67.67,
+            70.0
+          ],
+          "vertex": 16695,
+          "region": "thigh"
+        },
+        "pass": true,
+        "local_failures": [],
+        "seconds": 332.2
+      }
+    },
+    "jaw_open_20": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "knee_90_xneg": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "knee_90_xpos": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "lower_axial_flex_25": {
+      "method": "native sa6_bake_motion",
+      "source": "./refined_basis_end_mufahi/active_motion/MO_END_MUFAHI.s0of3.json",
+      "source_sha256": "61d9a536d5854d97fc0827fdf356c06196bf5d5e3960b2c832ee337956c59603",
+      "pass_native": true,
+      "result": {
+        "n_samples": 241,
+        "full_deg": 25.0,
+        "k_max_cm": 0.43862,
+        "prod": {
+          "frame_excursion_cm": 0.1551,
+          "at": [
+            0.75,
+            0.783333
+          ],
+          "at_deg": [
+            18.75,
+            19.58
+          ],
+          "vertex": 16569,
+          "region": "pelvis"
+        },
+        "bake": {
+          "frame_excursion_cm": 0.1435,
+          "at": [
+            0.75,
+            0.783333
+          ],
+          "at_deg": [
+            18.75,
+            19.58
+          ],
+          "vertex": 41180,
+          "region": "pelvis"
+        },
+        "k": {
+          "frame_excursion_cm": 0.073,
+          "at": [
+            0.75,
+            0.783333
+          ],
+          "at_deg": [
+            18.75,
+            19.58
+          ],
+          "vertex": 15129,
+          "region": "pelvis"
+        },
+        "limit_cm": 0.5,
+        "pass_original": true,
+        "local": {
+          "worst_excess_cm": -0.3565,
+          "bake_cm": 0.1435,
+          "prod_cm": 0.1452,
+          "allowance_cm": 0.5,
+          "at": [
+            0.75,
+            0.783333
+          ],
+          "at_deg": [
+            18.75,
+            19.58
+          ],
+          "vertex": 41180,
+          "region": "pelvis"
+        },
+        "pass": true,
+        "local_failures": [],
+        "seconds": 138.9
+      }
+    },
+    "neck_flex_30": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "neck_rot_40": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "shoulder_abd45_xneg": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 242,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "shoulder_abd45_xpos": {
+      "method": "native sa6_bake_motion",
+      "source": "./refined_basis_end_mufahi/active_motion/MO_END_MUFAHI.s1of3.json",
+      "source_sha256": "8ec8bd0ea16885d73e679220f3aee054c71161f71f060f77115922161450177e",
+      "pass_native": true,
+      "result": {
+        "n_samples": 241,
+        "full_deg": 45.0,
+        "k_max_cm": 0.30317,
+        "prod": {
+          "frame_excursion_cm": 0.1351,
+          "at": [
+            0.5625,
+            0.595833
+          ],
+          "at_deg": [
+            25.31,
+            26.81
+          ],
+          "vertex": 16168,
+          "region": "shoulder"
+        },
+        "bake": {
+          "frame_excursion_cm": 0.1364,
+          "at": [
+            0.5625,
+            0.595833
+          ],
+          "at_deg": [
+            25.31,
+            26.81
+          ],
+          "vertex": 4140,
+          "region": "shoulder"
+        },
+        "k": {
+          "frame_excursion_cm": 0.014,
+          "at": [
+            0.0,
+            0.033333
+          ],
+          "at_deg": [
+            0.0,
+            1.5
+          ],
+          "vertex": 64182,
+          "region": "shoulder"
+        },
+        "limit_cm": 0.5,
+        "pass_original": true,
+        "local": {
+          "worst_excess_cm": -0.3636,
+          "bake_cm": 0.1364,
+          "prod_cm": 0.1346,
+          "allowance_cm": 0.5,
+          "at": [
+            0.5625,
+            0.595833
+          ],
+          "at_deg": [
+            25.31,
+            26.81
+          ],
+          "vertex": 4140,
+          "region": "shoulder"
+        },
+        "pass": true,
+        "local_failures": [],
+        "seconds": 146.1
+      }
+    },
+    "shoulder_abd90_xneg": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 244,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "shoulder_abd90_xpos": {
+      "method": "native sa6_bake_motion",
+      "source": "./refined_basis_end_mufahi/active_motion/MO_END_MUFAHI.s2of3.json",
+      "source_sha256": "fd301bfa6de4fdcf7622691f02ed7ab8aa6bf3b8649fa82e2e570be643e092c1",
+      "pass_native": true,
+      "result": {
+        "n_samples": 244,
+        "full_deg": 90.0,
+        "k_max_cm": 0.35258,
+        "prod": {
+          "frame_excursion_cm": 0.9271,
+          "at": [
+            0.75,
+            0.783333
+          ],
+          "at_deg": [
+            67.5,
+            70.5
+          ],
+          "vertex": 32339,
+          "region": "shoulder"
+        },
+        "bake": {
+          "frame_excursion_cm": 0.9311,
+          "at": [
+            0.75,
+            0.783333
+          ],
+          "at_deg": [
+            67.5,
+            70.5
+          ],
+          "vertex": 32339,
+          "region": "shoulder"
+        },
+        "k": {
+          "frame_excursion_cm": 0.0313,
+          "at": [
+            0.65,
+            0.683333
+          ],
+          "at_deg": [
+            58.5,
+            61.5
+          ],
+          "vertex": 64182,
+          "region": "shoulder"
+        },
+        "limit_cm": 0.9271,
+        "pass_original": false,
+        "local": {
+          "worst_excess_cm": -0.0367,
+          "bake_cm": 0.6818,
+          "prod_cm": 0.6685,
+          "allowance_cm": 0.7185,
+          "at": [
+            0.616667,
+            0.65
+          ],
+          "at_deg": [
+            55.5,
+            58.5
+          ],
+          "vertex": 20385,
+          "region": "shoulder"
+        },
+        "pass": true,
+        "local_failures": [],
+        "seconds": 155.6
+      }
+    },
+    "shoulder_flex60_xneg": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "shoulder_flex60_xpos": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "tail_root_lateral_30": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "tail_root_vertical_25": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "tail_twist_30": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 242,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "thumb_opposition_xneg": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "thumb_opposition_xpos": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "toe_ext30_xneg": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "toe_ext30_xpos": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "toe_flex30_xneg": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "toe_flex30_xpos": {
+      "method": "exact zero K at every native motion sample",
+      "source": "./refined_basis_end_mufahi/motion_identity.json",
+      "source_sha256": "114ffb2a0a7cbe15dc8d8926a0e00965ea8e1863bb10f0fbbced48b0b4b4a06d",
+      "pass_by_identity": true,
+      "n_samples": 241,
+      "initialization_excursion_cm": null,
+      "bake_excursion_cm": null
+    },
+    "trunk_twist_30": {
+      "method": "native sa6_bake_motion",
+      "source": "./refined_basis_end_mufahi/active_motion/MO_END_MUFAHI.s0of3.json",
+      "source_sha256": "61d9a536d5854d97fc0827fdf356c06196bf5d5e3960b2c832ee337956c59603",
+      "pass_native": true,
+      "result": {
+        "n_samples": 241,
+        "full_deg": 30.0,
+        "k_max_cm": 0.31226,
+        "prod": {
+          "frame_excursion_cm": 0.1395,
+          "at": [
+            0.75,
+            0.783333
+          ],
+          "at_deg": [
+            22.5,
+            23.5
+          ],
+          "vertex": 49233,
+          "region": "pelvis"
+        },
+        "bake": {
+          "frame_excursion_cm": 0.1444,
+          "at": [
+            0.5,
+            0.533333
+          ],
+          "at_deg": [
+            15.0,
+            16.0
+          ],
+          "vertex": 21148,
+          "region": "pelvis"
+        },
+        "k": {
+          "frame_excursion_cm": 0.0333,
+          "at": [
+            0.625,
+            0.658333
+          ],
+          "at_deg": [
+            18.75,
+            19.75
+          ],
+          "vertex": 4524,
+          "region": "pelvis"
+        },
+        "limit_cm": 0.5,
+        "pass_original": true,
+        "local": {
+          "worst_excess_cm": -0.3556,
+          "bake_cm": 0.1444,
+          "prod_cm": 0.1374,
+          "allowance_cm": 0.5,
+          "at": [
+            0.5,
+            0.533333
+          ],
+          "at_deg": [
+            15.0,
+            16.0
+          ],
+          "vertex": 21148,
+          "region": "pelvis"
+        },
+        "pass": true,
+        "local_failures": [],
+        "seconds": 79.1
+      }
+    }
+  },
+  "identity_count": 26,
+  "native_count": 8,
+  "sources": [
+    {
+      "path": "./refined_basis_end_mufahi/motion/MO_END_MUFAHI.json",
+      "sha256": "10d8018ffbc74087af741544626096edfddb3df4868b0d4a70ca14369d51026f"
+    },
+    {
+      "path": "./refined_basis_end_mufahi/active_motion/MO_END_MUFAHI.s0of3.json",
+      "sha256": "61d9a536d5854d97fc0827fdf356c06196bf5d5e3960b2c832ee337956c59603"
+    },
+    {
+      "path": "./refined_basis_end_mufahi/active_motion/MO_END_MUFAHI.s1of3.json",
+      "sha256": "8ec8bd0ea16885d73e679220f3aee054c71161f71f060f77115922161450177e"
+    },
+    {
+      "path": "./refined_basis_end_mufahi/active_motion/MO_END_MUFAHI.s2of3.json",
+      "sha256": "fd301bfa6de4fdcf7622691f02ed7ab8aa6bf3b8649fa82e2e570be643e092c1"
+    }
+  ],
+  "limits": [
+    "This does not claim measured excursions on identity-only poses.",
+    "Sampling matches the existing native motion collector, including its coverage limits.",
+    "Geometry, tail criterion and visual playback require their own evidence."
+  ]
+}

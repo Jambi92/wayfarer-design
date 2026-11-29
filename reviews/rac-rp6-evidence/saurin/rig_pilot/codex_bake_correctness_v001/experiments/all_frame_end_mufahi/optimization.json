@@ -1,0 +1,31 @@
+{
+  "name": "END_MUFAHI",
+  "source": "./aggregate_hip_end_mufahi/BK_END_MUFAHI.json",
+  "pose": "hip_flex70_xpos",
+  "model": "joint_least_squares_end_mufahi",
+  "model_sha256": "03238580ba2d7aa8ae6cb790f3b94183f2cfc258a6b25786d18fe271021a80a6",
+  "source_sha256": "9af1929ba2c94518dc910d16ce333617b2042e7a8a04c7f38c4e8ea5069ce5dc",
+  "method": "least squares of L2 norms of ALL sampled violations; no sampled inequality removed",
+  "phases": [
+    {
+      "coordinate_bound_cm": 0.15,
+      "success": false,
+      "message": "The maximum number of function evaluations is exceeded.",
+      "function_evaluations": 250,
+      "cost": 0.1220925211121975,
+      "minimum": -0.30364794593392885
+    },
+    {
+      "coordinate_bound_cm": 0.3,
+      "success": false,
+      "message": "The maximum number of function evaluations is exceeded.",
+      "function_evaluations": 250,
+      "cost": 0.029179679350883076,
+      "minimum": -0.16261879329851436
+    }
+  ],
+  "minimum": -0.16261879329851436,
+  "max_key_delta_cm": 0.4858509854720093,
+  "seconds": 17.99738470000011,
+  "native_validation_required": true
+}

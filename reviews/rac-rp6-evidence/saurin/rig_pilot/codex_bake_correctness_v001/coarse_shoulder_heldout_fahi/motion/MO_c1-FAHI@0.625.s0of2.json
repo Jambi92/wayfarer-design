@@ -1,0 +1,80 @@
+{
+ "status": "RP6 RIG PILOT / NOT FROZEN",
+ "name": "c1-FAHI@0.625",
+ "artifact": "BK_c1-FAHI@0.625.json",
+ "gate": {
+  "measure": "frame excursion: max_f max_{f<g<=f+1/30} max_v |rel(g)-rel(f)|, rel = corrected - plain LBS (posed), cm",
+  "frame": "1/30 of the full angle",
+  "grid": "1/240 of the full angle + every driver transition",
+  "pass_rule": "per frame pair and vertex: bake <= max(0.50 cm, prod + 0.05 cm); pass_original: max bake <= max(0.50, max prod)"
+ },
+ "poses": {
+  "shoulder_abd45_xneg": {
+   "n_samples": 243,
+   "full_deg": 45.0,
+   "k_max_cm": 2.84716,
+   "prod": {
+    "frame_excursion_cm": 0.0931,
+    "at": [
+     0.0,
+     0.033333
+    ],
+    "at_deg": [
+     0.0,
+     1.5
+    ],
+    "vertex": 32527,
+    "region": "trunk"
+   },
+   "bake": {
+    "frame_excursion_cm": 0.0866,
+    "at": [
+     0.754167,
+     0.7875
+    ],
+    "at_deg": [
+     33.94,
+     35.44
+    ],
+    "vertex": 40488,
+    "region": "trunk"
+   },
+   "k": {
+    "frame_excursion_cm": 0.1158,
+    "at": [
+     0.0,
+     0.033333
+    ],
+    "at_deg": [
+     0.0,
+     1.5
+    ],
+    "vertex": 16263,
+    "region": "shoulder"
+   },
+   "limit_cm": 0.5,
+   "pass_original": true,
+   "local": {
+    "worst_excess_cm": -0.4134,
+    "bake_cm": 0.0866,
+    "prod_cm": 0.084,
+    "allowance_cm": 0.5,
+    "at": [
+     0.754167,
+     0.7875
+    ],
+    "at_deg": [
+     33.94,
+     35.44
+    ],
+    "vertex": 40488,
+    "region": "trunk"
+   },
+   "pass": true,
+   "local_failures": [],
+   "seconds": 125.1
+  }
+ },
+ "seconds": 187.3,
+ "peak_mb": 1947.9
+}

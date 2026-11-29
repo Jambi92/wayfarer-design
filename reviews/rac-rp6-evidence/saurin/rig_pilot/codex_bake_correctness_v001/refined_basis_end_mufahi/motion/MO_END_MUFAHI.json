@@ -1,0 +1,80 @@
+{
+ "status": "RP6 RIG PILOT / NOT FROZEN",
+ "name": "END_MUFAHI",
+ "artifact": "BK_END_MUFAHI.json",
+ "gate": {
+  "measure": "frame excursion: max_f max_{f<g<=f+1/30} max_v |rel(g)-rel(f)|, rel = corrected - plain LBS (posed), cm",
+  "frame": "1/30 of the full angle",
+  "grid": "1/240 of the full angle + every driver transition",
+  "pass_rule": "per frame pair and vertex: bake <= max(0.50 cm, prod + 0.05 cm); pass_original: max bake <= max(0.50, max prod)"
+ },
+ "poses": {
+  "hip_flex70_xpos": {
+   "n_samples": 241,
+   "full_deg": 70.0,
+   "k_max_cm": 1.90306,
+   "prod": {
+    "frame_excursion_cm": 0.4809,
+    "at": [
+     0.75,
+     0.783333
+    ],
+    "at_deg": [
+     52.5,
+     54.83
+    ],
+    "vertex": 60283,
+    "region": "pelvis"
+   },
+   "bake": {
+    "frame_excursion_cm": 0.4589,
+    "at": [
+     0.75,
+     0.783333
+    ],
+    "at_deg": [
+     52.5,
+     54.83
+    ],
+    "vertex": 60283,
+    "region": "pelvis"
+   },
+   "k": {
+    "frame_excursion_cm": 0.255,
+    "at": [
+     0.75,
+     0.783333
+    ],
+    "at_deg": [
+     52.5,
+     54.83
+    ],
+    "vertex": 28598,
+    "region": "hip"
+   },
+   "limit_cm": 0.5,
+   "pass_original": true,
+   "local": {
+    "worst_excess_cm": -0.0631,
+    "bake_cm": 0.4417,
+    "prod_cm": 0.4548,
+    "allowance_cm": 0.5048,
+    "at": [
+     0.966667,
+     1.0
+    ],
+    "at_deg": [
+     67.67,
+     70.0
+    ],
+    "vertex": 16695,
+    "region": "thigh"
+   },
+   "pass": true,
+   "local_failures": [],
+   "seconds": 332.2
+  }
+ },
+ "seconds": 487.3,
+ "peak_mb": 1935.0
+}
