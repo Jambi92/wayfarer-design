@@ -69,16 +69,20 @@ for pn in [p_ for p_ in sorted(suite) if not ONLY or p_ in ONLY][si::sn]:
                       vertex=v, region=str(R.ql[np.nonzero((R.Q == v).any(1))[0][0]]))
     lim = max(CAP, res['prod']['frame_excursion_cm']); res['limit_cm'] = round(lim, 4); res['pass_original'] = bool(res['bake']['frame_excursion_cm'] <= lim + 1e-6)
     Ab, Ap = rel['bake'], rel['prod']; worst = (-1e9, 0, 0, 0, 0.0, 0.0)
+    vertex_excess = np.full(R.nv, -np.inf) if os.environ.get('MOTION_DETAILS') == '1' else None
     for i in range(len(FR)):
         j = i + 1
         while j < len(FR) and FR[j] - FR[i] <= FRAME + 1e-9:
             eb = np.linalg.norm(Ab[j] - Ab[i], axis=1); ep = np.linalg.norm(Ap[j] - Ap[i], axis=1); x = eb - np.maximum(CAP, ep + KCAP); v = int(x.argmax())
+            if vertex_excess is not None: np.maximum(vertex_excess, x, out=vertex_excess)
             if x[v] > worst[0]: worst = (float(x[v]), i, j, v, float(eb[v]), float(ep[v]))
             j += 1
     x, i, j, v, eb, ep = worst
     res['local'] = dict(worst_excess_cm=round(x, 4), bake_cm=round(eb, 4), prod_cm=round(ep, 4), allowance_cm=round(max(CAP, ep + KCAP), 4), at=[float(FR[i]), float(FR[j])],
                         at_deg=[round(float(FR[i] * full), 2), round(float(FR[j] * full), 2)], vertex=v, region=str(R.ql[np.nonzero((R.Q == v).any(1))[0][0]]))
     res['pass'] = bool(x <= 1e-6)
+    if vertex_excess is not None:
+        res['local_failures'] = [dict(vertex=int(v_), worst_excess_cm=float(vertex_excess[v_])) for v_ in np.flatnonzero(vertex_excess > 1e-6)]
     res['seconds'] = round(time.time() - t0, 1); out['poses'][pn] = res; json.dump(out, open(OUT, 'w'), indent=1)
     print('%s %-24s %s prod %.3f bake %.3f k %.4f cm/frame (orig limit %.3f %s) local excess %.4f K %.3f | %d samples %.0fs %.0f MB' % (nm, pn, 'PASS' if res['pass'] else 'FAIL', res['prod']['frame_excursion_cm'],
           res['bake']['frame_excursion_cm'], res['k']['frame_excursion_cm'], lim, 'pass' if res['pass_original'] else 'FAIL', res['local']['worst_excess_cm'], kact, len(FR), res['seconds'], peak_mb()), flush=True)
