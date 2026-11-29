@@ -99,6 +99,13 @@ packaged blend v006    = base correctives v004 (configuration of the body) + Σ 
 
 The per-body bake standard is unchanged (`BAKE_STANDARD.md`); the v002 additions are in §8. An existing rig v001 bake does not carry over: each body is rebaked on v002.
 
+**Package for the runtime contract: `b9f3b808`.** That is the sha8 of base correctives v004 plus creator layers v006. Its bakes, evidence commit `dd600636`:
+- **Accepted:** BASE_c1 and BASE_c2, both at it2.
+- **Not accepted, open review decision SAURIN-RP6-CF-HIPMOTION-1:** END_FAHI and END_MUFAHI. Deep hip flexion on the heavy states misses the local motion rule.
+- **Held-out:** 16 / 18 clean.
+
+A body whose bake is not accepted has no shippable K. The packaged blend v006 alone is its unbaked fallback, and it fails the standard. The pass-9c bake options (dense pleat allowance, per-pose motion grid) are recorded in `BAKE_STANDARD.md` §8.1. They do not change the runtime formula.
+
 ### What the future composition solver must deliver before rig deformation
 
 - A body on the frozen W2I6 face list, or the frozen cage realised from it through the frozen barycentric map. Same vertex order and quad order (topology sha256 `255645a1…`).

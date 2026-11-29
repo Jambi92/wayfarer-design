@@ -7,7 +7,21 @@
 - **Evidence:** `reviews/rac-rp6-evidence/saurin/rig_pilot/rig_v002/`.
 - **Recipe:** the bake standard is `tools/rac/rp/saurin_rp6_v001/BAKE_STANDARD.md`; the v002 additions are in §8.
 
-<!-- RESULTS-TABLE -->
+## Results at a glance
+
+| Order item | Result |
+|---|---|
+| Shoulder (DEF-SHOULDER-1) | Fixed in rig v002: GH pivot at the cap, girdle coupling 2:1 above 30°, clavicle weight limit; base M / F clean on all poses and gates (§1) |
+| Elbow muscle layer (DEF-ELBOW-MUSCLE-1) | Added; validation passes on 5 bodies, both arms (§2) |
+| Convergence (§3) | Ping-pong and motion-feedback tear fixed in the standard (§3) |
+| Rebuild: base, states, knots | Base v004; 19 states and 20 knots converged; PD-2, state checks and layer identity clean; pleat audits clean against v001 (§4.1–4.5) |
+| Package | `b9f3b808` = base correctives v004 + creator layers v006 |
+| Standard bakes | BASE_c1 and BASE_c2 **accepted**; END_FAHI and END_MUFAHI **not accepted**, with only deep hip-flexion local motion (and END_FAHI 4 sweep samples) left: **open decision** (§4.6, §7) |
+| Held-out recheck | 16 / 18 clean; both failures are the same hip-flexion class on heavy states (§4.8) |
+| Tail | Bake 1760 / 1760 PASS on all four final artifacts |
+| Blender / portable | M / F blends read back in a fresh process; 0 flips, ≤ 0.0004 cm against the evaluator (§6) |
+| Frozen sources / manifest | All 8 frozen RP5 files unchanged before and after; manifest of 496 files, 0 dependency failures |
+
 
 ## 1. Shoulder (SAURIN-RP6-DEF-SHOULDER-1)
 
@@ -231,8 +245,32 @@ The record is `heldout_b9f3b808/README.md`: `FULL_<body>.json`, `timings.jsonl` 
 - **The PC bundle** (`sa6_portable_v2.py`): tools, the frozen RP5 files the loaders need, the rig v002 skeleton, weights and joint placements, and the cage-level data. `bundle_manifest.json` lists SHA-256 for every file.
 - **Readback of PC outputs:** every layer and knot the PC produced was checked in the cloud before packaging (the PD-2 recheck, state checks and layer identity in §4.2).
 
-**Frozen sources:** <!-- FROZEN -->
+**Frozen sources:** `SA_RP6_frozen_rehash_v002.json`. The 8 frozen RP5 files were re-hashed before the work (2026-11-22) and after it (2026-11-29). Both match the RP6 start list (`frozen_rp5_hashes_start.txt`). Every bake's integrity stage also matched the frozen files.
 
-**Manifest:** <!-- MANIFEST -->
+**Manifest:** `SA_RP6_rig_manifest_v002.json` (`sa6_manifest_v002.py after`, evidence commit `dd600636`):
+- SHA-256 and size of all 496 files under `rig_v002/`;
+- the 71 tool hashes;
+- the dependency graph, with 0 dependency failures.
 
-<!-- CARRY -->
+It supersedes the v001 manifest, which is kept as the baseline.
+
+## 7. Carry-forward and open decisions
+Register: `specs/RAC_PRODUCTION_RIG_CARRY_FORWARD_REGISTER.md`, Saurin RP6 section.
+
+**Open decisions for review:**
+- **SAURIN-RP6-CF-HIPMOTION-1:** heavy-body deep hip flexion against the local motion rule (§4.6). The options are:
+  - a per-vertex allowance that scales with the contact correction the body needs, for example `max(0.5, prod + 0.05, K_local / onset_frames)`;
+  - or a carried exception for hip_flex70 on FA / MU-heavy states.
+
+  END_FAHI, END_MUFAHI and two held-out bodies wait on it. The standard was not loosened.
+- **SAURIN-RP6-CF-PLEATDENSE-1:** adopt the dense pleat allowance (§4.7) as the bake default, and decide how the per-pose audit should treat edges v001 pleats at a neighbouring fraction.
+
+**Carried unchanged:** CF-ROSTER-1, CF-MOTION-1, CF-TAIL-1, CF-SLOPE-1, CF-FLEX90-1 (§1), CF-FITREC-1, CF-GATESAMPLE-1 (fixed in pass 7) and CF-WD-1.
+
+**Deviations from the standard in this order (all recorded):**
+- END_FAHI ran MAXIT 4–7 with a per-pose motion grid (1/3, then 0.5).
+- END_MUFAHI was rebaked fresh on the dense allowance.
+- PC experiments (`exp_*`) refit one pose only and are diagnostics, not bakes.
+
+**Status: RP6 RIG PILOT / NOT FROZEN.** Stopped for review.
+
